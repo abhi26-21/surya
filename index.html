@@ -1,0 +1,2611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Embedded Systems in Germany — The Complete Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Space+Mono:wght@400;700&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #fbf7ef;
+  --bg2: #fffdf8;
+  --bg3: #f1eadf;
+  --card: #ffffff;
+  --card2: #f8f0e4;
+  --accent: #1f7a72;
+  --accent2: #91633b;
+  --accent3: #3f8f5f;
+  --accent4: #c47b2c;
+  --accent5: #c8504b;
+  --text: #25312f;
+  --text2: #5c6a66;
+  --text3: #87918c;
+  --border: rgba(37,49,47,0.12);
+  --border2: rgba(145,99,59,0.18);
+  --glow: 0 18px 55px rgba(61,74,69,0.08);
+  --radius: 12px;
+  --radius2: 8px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background:
+    linear-gradient(180deg, #fffaf1 0%, var(--bg) 36%, #f7fbf7 100%);
+  color: var(--text);
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+/* ─── NAV ─── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  background: rgba(255,253,248,0.9);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  padding: 0 2rem;
+  height: 60px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+
+.nav-logo {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800; font-size: 1rem;
+  color: var(--accent);
+  letter-spacing: -0.02em;
+}
+
+.nav-links {
+  display: flex; gap: 0; list-style: none;
+  overflow-x: auto;
+}
+
+.nav-links a {
+  color: var(--text2); text-decoration: none;
+  font-size: 0.72rem; font-weight: 500;
+  padding: 0.4rem 0.65rem;
+  border-radius: 6px;
+  transition: all 0.2s;
+  white-space: nowrap;
+  font-family: 'Space Mono', monospace;
+}
+
+.nav-links a:hover { color: var(--accent); background: rgba(31,122,114,0.08); }
+
+/* ─── HERO ─── */
+.hero {
+  min-height: 92vh;
+  display: flex; align-items: center; justify-content: center;
+  text-align: center;
+  position: relative;
+  padding: 8rem 2rem 4rem;
+  overflow: hidden;
+  background:
+    linear-gradient(135deg, rgba(31,122,114,0.12), transparent 42%),
+    linear-gradient(315deg, rgba(196,123,44,0.12), transparent 45%);
+}
+
+.hero-grid {
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(37,49,47,0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(37,49,47,0.05) 1px, transparent 1px);
+  background-size: 72px 72px;
+  animation: none;
+}
+
+@keyframes gridshift {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(60px); }
+}
+
+.hero-glow1 {
+  position: absolute; width: 600px; height: 600px;
+  border-radius: 50%;
+  background: transparent;
+  top: -100px; left: -100px; pointer-events: none;
+}
+
+.hero-glow2 {
+  position: absolute; width: 500px; height: 500px;
+  border-radius: 50%;
+  background: transparent;
+  bottom: 0; right: -50px; pointer-events: none;
+}
+
+.hero-content { position: relative; z-index: 1; max-width: 900px; }
+
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  background: rgba(31,122,114,0.08);
+  border: 1px solid rgba(31,122,114,0.18);
+  border-radius: 50px;
+  padding: 0.4rem 1rem;
+  font-size: 0.8rem; font-family: 'Space Mono', monospace;
+  color: var(--accent); margin-bottom: 2rem;
+  animation: fadein 0.8s ease;
+}
+
+.hero-badge::before {
+  content: ''; width: 8px; height: 8px; border-radius: 50%;
+  background: var(--accent);
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%,100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(0.8); }
+}
+
+@keyframes fadein {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+h1.hero-title {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(2.5rem, 7vw, 5.5rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  margin-bottom: 1.5rem;
+  animation: fadein 0.9s ease 0.1s both;
+}
+
+.hero-title .hl { color: var(--accent); }
+.hero-title .hl2 { color: var(--accent2); }
+
+.hero-sub {
+  font-size: 1.15rem; color: var(--text2); max-width: 620px; margin: 0 auto 2.5rem;
+  font-weight: 300; animation: fadein 1s ease 0.2s both;
+}
+
+.hero-ctas {
+  display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;
+  animation: fadein 1s ease 0.3s both;
+}
+
+.btn {
+  padding: 0.75rem 1.75rem; border-radius: 10px;
+  font-weight: 600; font-size: 0.9rem; cursor: pointer;
+  text-decoration: none; transition: all 0.25s;
+  border: none; display: inline-block;
+}
+
+.btn-primary {
+  background: var(--accent); color: #fffdf8;
+}
+.btn-primary:hover { background: #17645e; transform: translateY(-2px); box-shadow: 0 12px 30px rgba(31,122,114,0.22); }
+
+.btn-outline {
+  background: rgba(255,255,255,0.6); color: var(--text);
+  border: 1px solid var(--border);
+}
+.btn-outline:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+
+.hero-stats {
+  display: flex; gap: 2rem; justify-content: center; flex-wrap: wrap;
+  margin-top: 4rem; animation: fadein 1s ease 0.4s both;
+}
+
+.stat {
+  text-align: center;
+}
+.stat-num {
+  font-family: 'Syne', sans-serif; font-size: 1.8rem; font-weight: 800;
+  color: var(--accent); display: block;
+}
+.stat-label { font-size: 0.78rem; color: var(--text3); font-family: 'Space Mono', monospace; }
+
+/* ─── SECTIONS ─── */
+section { padding: 5rem 2rem; max-width: 1200px; margin: 0 auto; }
+
+.section-tag {
+  font-family: 'Space Mono', monospace; font-size: 0.75rem;
+  color: var(--accent); letter-spacing: 0.1em; text-transform: uppercase;
+  margin-bottom: 0.75rem; display: flex; align-items: center; gap: 0.5rem;
+}
+.section-tag::before { content: ''; height: 1px; width: 30px; background: var(--accent); }
+
+h2.section-title {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(1.8rem, 4vw, 3rem);
+  font-weight: 800; letter-spacing: -0.03em;
+  margin-bottom: 0.75rem; line-height: 1.15;
+}
+
+.section-desc { color: var(--text2); font-size: 1.05rem; max-width: 600px; margin-bottom: 3rem; }
+
+/* ─── DIVIDERS ─── */
+.divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--border), transparent);
+  margin: 0 2rem;
+}
+
+/* ─── UNIVERSITY CARDS ─── */
+.uni-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: 2rem; margin-top: 2rem;
+}
+
+.uni-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  transition: all 0.3s;
+  position: relative;
+  box-shadow: var(--glow);
+}
+
+.uni-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(31,122,114,0.24);
+  box-shadow: 0 22px 60px rgba(61,74,69,0.12);
+}
+
+.uni-card-img {
+  height: 200px; overflow: hidden; position: relative;
+  background: var(--bg3);
+}
+
+.uni-card-img img {
+  width: 100%; height: 100%; object-fit: cover;
+  transition: transform 0.5s;
+}
+
+.uni-card:hover .uni-card-img img { transform: scale(1.05); }
+
+.uni-card-img-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to bottom, transparent 40%, rgba(255,253,248,0.78));
+}
+
+.uni-badge {
+  position: absolute; top: 1rem; left: 1rem;
+  background: rgba(255,253,248,0.86);
+  border: 1px solid var(--border);
+  border-radius: 50px; padding: 0.3rem 0.8rem;
+  font-size: 0.72rem; font-family: 'Space Mono', monospace;
+  color: var(--accent); backdrop-filter: blur(10px);
+}
+
+.uni-card-body { padding: 1.5rem; }
+
+.uni-name {
+  font-family: 'Syne', sans-serif; font-weight: 800;
+  font-size: 1.25rem; margin-bottom: 0.25rem;
+}
+
+.uni-location {
+  font-size: 0.8rem; color: var(--text3);
+  font-family: 'Space Mono', monospace; margin-bottom: 1rem;
+}
+
+.uni-desc { font-size: 0.92rem; color: var(--text2); margin-bottom: 1.25rem; }
+
+.tag-list { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+
+.tag {
+  font-size: 0.72rem; padding: 0.25rem 0.7rem;
+  border-radius: 50px; font-family: 'Space Mono', monospace;
+  border: 1px solid; font-weight: 400;
+}
+
+.tag-cyan { color: var(--accent); border-color: rgba(31,122,114,0.24); background: rgba(31,122,114,0.08); }
+.tag-purple { color: var(--accent2); border-color: rgba(145,99,59,0.24); background: rgba(145,99,59,0.08); }
+.tag-green { color: var(--accent3); border-color: rgba(16,185,129,0.25); background: rgba(16,185,129,0.06); }
+.tag-amber { color: var(--accent4); border-color: rgba(245,158,11,0.25); background: rgba(245,158,11,0.06); }
+
+/* ─── UNI DETAIL TABS ─── */
+.uni-detail-section { margin-top: 4rem; }
+
+.uni-detail-card {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: var(--radius); margin-bottom: 2rem; overflow: hidden;
+  box-shadow: var(--glow);
+}
+
+.uni-detail-header {
+  padding: 1.5rem 2rem;
+  background: var(--card2);
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; gap: 1rem;
+}
+
+.uni-num {
+  width: 42px; height: 42px; border-radius: 10px;
+  background: rgba(31,122,114,0.08); border: 1px solid rgba(31,122,114,0.18);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Syne', sans-serif; font-weight: 800; color: var(--accent);
+  font-size: 1.1rem; flex-shrink: 0;
+}
+
+.uni-detail-header h3 {
+  font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.2rem;
+}
+
+.uni-detail-body { padding: 2rem; }
+
+/* ─── COST TABLE ─── */
+.cost-table {
+  width: 100%; border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.cost-table th {
+  text-align: left; padding: 0.75rem 1rem;
+  font-family: 'Space Mono', monospace; font-size: 0.72rem;
+  color: var(--text3); text-transform: uppercase; letter-spacing: 0.08em;
+  border-bottom: 1px solid var(--border);
+}
+
+.cost-table td {
+  padding: 0.85rem 1rem;
+  border-bottom: 1px solid rgba(37,49,47,0.08);
+  color: var(--text2);
+}
+
+.cost-table tr:last-child td { border-bottom: none; }
+
+.cost-table .highlight-row td { color: var(--accent); font-weight: 600; }
+
+.cost-table .total-row td {
+  font-weight: 700; color: var(--text);
+  border-top: 1px solid var(--border);
+  background: rgba(31,122,114,0.06);
+}
+
+/* ─── SYLLABUS ─── */
+.sem-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.25rem;
+}
+
+.sem-card {
+  background: var(--bg3); border: 1px solid var(--border);
+  border-radius: var(--radius2); padding: 1.25rem;
+}
+
+.sem-label {
+  font-family: 'Space Mono', monospace; font-size: 0.7rem;
+  color: var(--accent); text-transform: uppercase; letter-spacing: 0.1em;
+  margin-bottom: 0.75rem; display: flex; align-items: center; gap: 0.4rem;
+}
+.sem-label::before { content: ''; width: 20px; height: 1px; background: var(--accent); }
+
+.sem-subjects { list-style: none; }
+.sem-subjects li {
+  font-size: 0.88rem; color: var(--text2); padding: 0.35rem 0;
+  border-bottom: 1px solid rgba(37,49,47,0.08);
+  display: flex; align-items: center; gap: 0.5rem;
+}
+.sem-subjects li::before {
+  content: '→'; color: var(--accent); font-size: 0.75rem; flex-shrink: 0;
+}
+.sem-subjects li:last-child { border-bottom: none; }
+
+/* ─── REQUIREMENTS ─── */
+.req-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+}
+
+.req-card {
+  background: var(--bg3); border: 1px solid var(--border);
+  border-radius: var(--radius2); padding: 1.25rem; text-align: center;
+}
+
+.req-icon { font-size: 2rem; margin-bottom: 0.5rem; display: block; }
+.req-label { font-size: 0.72rem; color: var(--text3); font-family: 'Space Mono', monospace; margin-bottom: 0.25rem; }
+.req-value { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.1rem; color: var(--text); }
+.req-note { font-size: 0.78rem; color: var(--text2); margin-top: 0.25rem; }
+
+/* ─── SKILLS / ROADMAP ─── */
+.skill-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.25rem;
+}
+
+.skill-card {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: var(--radius2); padding: 1.5rem;
+  transition: all 0.2s;
+  box-shadow: var(--glow);
+}
+
+.skill-card:hover { border-color: rgba(31,122,114,0.24); transform: translateY(-2px); }
+
+.skill-icon { font-size: 1.75rem; margin-bottom: 0.75rem; }
+.skill-title { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1rem; margin-bottom: 0.5rem; }
+.skill-desc { font-size: 0.88rem; color: var(--text2); margin-bottom: 1rem; }
+
+.skill-items { list-style: none; }
+.skill-items li {
+  font-size: 0.83rem; color: var(--text2); padding: 0.3rem 0;
+  display: flex; align-items: center; gap: 0.5rem;
+}
+.skill-items li::before { content: '▸'; color: var(--accent3); font-size: 0.7rem; }
+
+/* ─── PROJECTS ─── */
+.project-list { display: flex; flex-direction: column; gap: 1.25rem; }
+
+.project-card {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: var(--radius2); padding: 1.5rem;
+  display: grid; grid-template-columns: auto 1fr;
+  gap: 1.25rem; align-items: start;
+  transition: all 0.2s;
+  box-shadow: var(--glow);
+}
+
+.project-card:hover { border-color: rgba(145,99,59,0.26); transform: translateX(4px); }
+
+.project-num {
+  width: 44px; height: 44px; border-radius: 10px; flex-shrink: 0;
+  background: rgba(145,99,59,0.1); border: 1px solid rgba(145,99,59,0.2);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Syne', sans-serif; font-weight: 800;
+  color: var(--accent2); font-size: 1rem;
+}
+
+.project-info {}
+.project-title { font-family: 'Syne', sans-serif; font-weight: 700; margin-bottom: 0.4rem; }
+.project-desc { font-size: 0.88rem; color: var(--text2); margin-bottom: 0.75rem; }
+
+.project-meta {
+  display: flex; flex-wrap: wrap; gap: 0.75rem; font-size: 0.8rem;
+}
+
+.project-meta-item {
+  display: flex; align-items: center; gap: 0.35rem; color: var(--text3);
+}
+.project-meta-item strong { color: var(--text2); }
+
+.diff-badge {
+  font-size: 0.7rem; padding: 0.2rem 0.6rem; border-radius: 50px;
+  font-family: 'Space Mono', monospace;
+}
+.diff-beginner { color: var(--accent3); border: 1px solid rgba(16,185,129,0.3); background: rgba(16,185,129,0.08); }
+.diff-intermediate { color: var(--accent4); border: 1px solid rgba(245,158,11,0.3); background: rgba(245,158,11,0.08); }
+.diff-advanced { color: var(--accent5); border: 1px solid rgba(200,80,75,0.3); background: rgba(200,80,75,0.08); }
+
+/* ─── TIMELINE ─── */
+.timeline { position: relative; padding-left: 2rem; }
+.timeline::before {
+  content: ''; position: absolute; left: 0; top: 0; bottom: 0;
+  width: 2px; background: linear-gradient(to bottom, var(--accent), var(--accent2), transparent);
+  border-radius: 1px;
+}
+
+.tl-item { position: relative; margin-bottom: 2.5rem; }
+
+.tl-dot {
+  position: absolute; left: -2.45rem; top: 0.2rem;
+  width: 14px; height: 14px; border-radius: 50%;
+  background: var(--accent); border: 2px solid var(--bg);
+  box-shadow: 0 0 0 5px rgba(31,122,114,0.12);
+}
+
+.tl-period {
+  font-family: 'Space Mono', monospace; font-size: 0.7rem;
+  color: var(--accent); margin-bottom: 0.4rem; letter-spacing: 0.05em;
+}
+
+.tl-title {
+  font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1.05rem;
+  margin-bottom: 0.5rem;
+}
+
+.tl-items { list-style: none; }
+.tl-items li {
+  font-size: 0.88rem; color: var(--text2); padding: 0.3rem 0;
+  display: flex; align-items: flex-start; gap: 0.5rem;
+}
+.tl-items li::before { content: '✓'; color: var(--accent3); font-size: 0.7rem; margin-top: 0.2rem; flex-shrink: 0; }
+
+/* ─── TIPS BOX ─── */
+.tip-box {
+  background: rgba(16,185,129,0.06); border: 1px solid rgba(16,185,129,0.2);
+  border-radius: var(--radius2); padding: 1.25rem 1.5rem;
+  margin: 1.5rem 0; display: flex; gap: 1rem; align-items: flex-start;
+}
+.tip-icon { font-size: 1.25rem; flex-shrink: 0; }
+.tip-content {}
+.tip-title { font-weight: 600; margin-bottom: 0.25rem; font-size: 0.9rem; color: var(--accent3); }
+.tip-text { font-size: 0.87rem; color: var(--text2); }
+
+.warn-box {
+  background: rgba(245,158,11,0.06); border: 1px solid rgba(245,158,11,0.2);
+  border-radius: var(--radius2); padding: 1.25rem 1.5rem;
+  margin: 1.5rem 0; display: flex; gap: 1rem; align-items: flex-start;
+}
+.warn-box .tip-title { color: var(--accent4); }
+
+.danger-box {
+  background: rgba(239,68,68,0.06); border: 1px solid rgba(239,68,68,0.2);
+  border-radius: var(--radius2); padding: 1.25rem 1.5rem;
+  margin: 1.5rem 0; display: flex; gap: 1rem; align-items: flex-start;
+}
+.danger-box .tip-title { color: var(--accent5); }
+
+/* ─── SOP ─── */
+.sop-structure { counter-reset: sop; }
+.sop-step {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: var(--radius2); padding: 1.25rem 1.5rem;
+  margin-bottom: 0.75rem;
+  display: flex; gap: 1rem; align-items: flex-start;
+  transition: border-color 0.2s;
+}
+.sop-step:hover { border-color: rgba(31,122,114,0.2); }
+
+.sop-num {
+  width: 32px; height: 32px; border-radius: 8px; flex-shrink: 0;
+  background: rgba(31,122,114,0.08); border: 1px solid rgba(31,122,114,0.18);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Syne', sans-serif; font-weight: 800;
+  color: var(--accent); font-size: 0.85rem;
+}
+
+.sop-content {}
+.sop-heading { font-weight: 600; margin-bottom: 0.3rem; }
+.sop-text { font-size: 0.87rem; color: var(--text2); }
+
+/* ─── PROCESS STEPS ─── */
+.process-steps {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem; position: relative;
+}
+
+.process-step {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: var(--radius2); padding: 1.25rem; text-align: center;
+}
+
+.process-step-num {
+  width: 40px; height: 40px; border-radius: 50%;
+  background: var(--accent2); color: white;
+  font-family: 'Syne', sans-serif; font-weight: 800;
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 0.75rem; font-size: 1rem;
+}
+
+.process-step-title { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 0.95rem; margin-bottom: 0.4rem; }
+.process-step-desc { font-size: 0.83rem; color: var(--text2); }
+
+/* ─── JOBS ─── */
+.job-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.25rem; }
+
+.job-card {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: var(--radius2); padding: 1.5rem;
+  transition: all 0.2s;
+}
+.job-card:hover { border-color: rgba(16,185,129,0.3); transform: translateY(-2px); }
+
+.job-role { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1rem; margin-bottom: 0.35rem; }
+.job-salary { color: var(--accent3); font-weight: 600; font-size: 1.1rem; margin-bottom: 0.75rem; font-family: 'Space Mono', monospace; }
+.job-companies { font-size: 0.82rem; color: var(--text2); margin-bottom: 0.75rem; }
+.job-skills { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+
+/* ─── REALITY CHECK ─── */
+.reality-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.25rem; }
+
+.reality-card {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: var(--radius2); padding: 1.5rem;
+}
+
+.reality-title { font-family: 'Syne', sans-serif; font-weight: 700; margin-bottom: 0.75rem; display: flex; align-items: center; gap: 0.5rem; }
+
+.accept-bar {
+  background: rgba(255,255,255,0.05); border-radius: 50px; height: 8px; margin: 0.5rem 0 0.25rem; overflow: hidden;
+}
+.accept-fill { height: 100%; border-radius: 50px; }
+.fill-high { background: linear-gradient(90deg, var(--accent3), #34d399); }
+.fill-med { background: linear-gradient(90deg, var(--accent4), #fbbf24); }
+.fill-low { background: linear-gradient(90deg, #d9837e, var(--accent5)); }
+
+/* ─── FINAL STRATEGY ─── */
+.strategy-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
+
+.strategy-card {
+  border-radius: var(--radius2); padding: 1.75rem; text-align: center;
+  position: relative; overflow: hidden;
+}
+
+.strategy-safe { background: rgba(16,185,129,0.08); border: 1px solid rgba(16,185,129,0.2); }
+.strategy-target { background: rgba(31,122,114,0.08); border: 1px solid rgba(31,122,114,0.2); }
+.strategy-ambitious { background: rgba(145,99,59,0.08); border: 1px solid rgba(145,99,59,0.2); }
+
+.strategy-label {
+  font-family: 'Space Mono', monospace; font-size: 0.7rem;
+  text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 0.75rem;
+}
+.strategy-safe .strategy-label { color: var(--accent3); }
+.strategy-target .strategy-label { color: var(--accent); }
+.strategy-ambitious .strategy-label { color: var(--accent2); }
+
+.strategy-icon { font-size: 2rem; margin-bottom: 0.75rem; display: block; }
+.strategy-heading { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.15rem; margin-bottom: 0.5rem; }
+.strategy-unis { font-size: 0.88rem; color: var(--text2); }
+
+/* ─── FOOTER ─── */
+footer {
+  background: var(--bg2); border-top: 1px solid var(--border);
+  padding: 3rem 2rem; text-align: center;
+  margin-top: 4rem;
+}
+
+.footer-logo { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.25rem; color: var(--accent); margin-bottom: 0.75rem; }
+.footer-text { font-size: 0.85rem; color: var(--text3); max-width: 500px; margin: 0 auto; }
+.footer-note { font-size: 0.75rem; color: var(--text3); margin-top: 1.5rem; }
+
+/* ─── INFO BOX ─── */
+.info-box {
+  background: rgba(31,122,114,0.06); border: 1px solid rgba(31,122,114,0.16);
+  border-radius: var(--radius2); padding: 1.25rem 1.5rem; margin: 1.5rem 0;
+}
+.info-box p { font-size: 0.88rem; color: var(--text2); }
+.info-box strong { color: var(--text); }
+
+/* ─── TWO COL ─── */
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+@media (max-width: 640px) { .two-col { grid-template-columns: 1fr; } }
+
+/* ─── HEADING ACCENTS ─── */
+h3.sub-heading {
+  font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1.1rem;
+  margin: 2rem 0 1rem;
+  display: flex; align-items: center; gap: 0.6rem;
+}
+h3.sub-heading::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+
+p { color: var(--text2); font-size: 0.95rem; margin-bottom: 0.75rem; }
+
+/* ─── CHECKLIST ─── */
+.checklist { list-style: none; }
+.checklist li {
+  padding: 0.5rem 0; font-size: 0.92rem; color: var(--text2);
+  border-bottom: 1px solid rgba(37,49,47,0.08);
+  display: flex; align-items: flex-start; gap: 0.75rem;
+}
+.checklist li:last-child { border-bottom: none; }
+.checklist li::before {
+  content: '◆'; color: var(--accent2); font-size: 0.55rem;
+  margin-top: 0.45rem; flex-shrink: 0;
+}
+
+/* ─── PROGRESS BARS ─── */
+.skill-bar-wrap { margin-bottom: 0.75rem; }
+.skill-bar-label { display: flex; justify-content: space-between; font-size: 0.83rem; margin-bottom: 0.3rem; }
+.skill-bar-label span { color: var(--text2); }
+.skill-bar-label strong { color: var(--text3); font-family: 'Space Mono', monospace; font-size: 0.75rem; }
+.skill-bar-bg { background: rgba(37,49,47,0.08); border-radius: 50px; height: 6px; overflow: hidden; }
+.skill-bar-fill { height: 100%; border-radius: 50px; background: linear-gradient(90deg, var(--accent), var(--accent2)); }
+
+/* ROADMAP CLARITY */
+.roadmap-overview {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.roadmap-kpi {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius2);
+  padding: 1.2rem;
+  box-shadow: var(--glow);
+}
+
+.roadmap-kpi strong {
+  display: block;
+  color: var(--text);
+  font-family: 'Syne', sans-serif;
+  font-size: 1.25rem;
+  margin-bottom: 0.25rem;
+}
+
+.roadmap-kpi span { color: var(--text2); font-size: 0.86rem; }
+.roadmap-plan { display: grid; gap: 1rem; }
+
+.roadmap-phase {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.35rem;
+  display: grid;
+  grid-template-columns: 150px 1fr 240px;
+  gap: 1.25rem;
+  align-items: start;
+  box-shadow: var(--glow);
+}
+
+.phase-time {
+  color: var(--accent);
+  font-family: 'Space Mono', monospace;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.phase-title {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: 1.1rem;
+  margin-bottom: 0.35rem;
+}
+
+.phase-focus { color: var(--text2); font-size: 0.9rem; margin-bottom: 0.8rem; }
+.phase-list { list-style: none; display: grid; gap: 0.45rem; }
+.phase-list li { color: var(--text2); font-size: 0.88rem; display: flex; gap: 0.55rem; }
+.phase-list li::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent3);
+  margin-top: 0.55rem;
+  flex-shrink: 0;
+}
+
+.phase-deliverable {
+  background: var(--card2);
+  border: 1px solid var(--border2);
+  border-radius: var(--radius2);
+  padding: 1rem;
+}
+
+.phase-deliverable span {
+  display: block;
+  color: var(--accent2);
+  font-family: 'Space Mono', monospace;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  margin-bottom: 0.35rem;
+}
+
+.phase-deliverable p { margin: 0; color: var(--text); font-weight: 600; font-size: 0.9rem; }
+
+.roadmap-checkpoint {
+  margin-top: 1.5rem;
+  background: rgba(31,122,114,0.08);
+  border: 1px solid rgba(31,122,114,0.18);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+}
+
+#roadmap > .two-col {
+  display: none;
+}
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 768px) {
+  .nav-links { display: none; }
+  .uni-grid { grid-template-columns: 1fr; }
+  .project-card { grid-template-columns: 1fr; }
+  .roadmap-overview { grid-template-columns: 1fr 1fr; }
+  .roadmap-phase { grid-template-columns: 1fr; }
+  section { padding: 3rem 1.25rem; }
+  .two-col { grid-template-columns: 1fr; }
+  .sem-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 520px) {
+  .roadmap-overview { grid-template-columns: 1fr; }
+}
+
+/* ─── SCROLL ANIMATION ─── */
+.reveal {
+  opacity: 0; transform: translateY(24px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+/* ─── UNI IMAGE PLACEHOLDER ─── */
+.uni-img-placeholder {
+  width: 100%; height: 100%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 3rem;
+  background: linear-gradient(135deg, var(--bg3), var(--card2));
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">⚡ EmbeddedDE</div>
+  <ul class="nav-links">
+    <li><a href="#universities">Universities</a></li>
+    <li><a href="#fees">Fees</a></li>
+    <li><a href="#syllabus">Syllabus</a></li>
+    <li><a href="#eligibility">Eligibility</a></li>
+    <li><a href="#preparation">Preparation</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#roadmap">Roadmap</a></li>
+    <li><a href="#sop">SOP</a></li>
+    <li><a href="#application">Apply</a></li>
+    <li><a href="#jobs">Jobs</a></li>
+    <li><a href="#reality">Reality</a></li>
+    <li><a href="#strategy">Strategy</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-glow1"></div>
+  <div class="hero-glow2"></div>
+  <div class="hero-content">
+    <div class="hero-badge">🇩🇪 Complete Germany Admissions Guide 2025–26</div>
+    <h1 class="hero-title">
+      MS in <span class="hl">Embedded Systems</span><br>
+      in <span class="hl2">Germany</span>
+    </h1>
+    <p class="hero-sub">
+      The only guide you need — from zero background to admission in Germany's top embedded systems programs. Deep research, real numbers, actionable steps.
+    </p>
+    <div class="hero-ctas">
+      <a href="#universities" class="btn btn-primary">Explore Universities</a>
+      <a href="#roadmap" class="btn btn-outline">View Roadmap</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><span class="stat-num">3</span><span class="stat-label">Top Universities</span></div>
+      <div class="stat"><span class="stat-num">€0–1.5k</span><span class="stat-label">Tuition/Semester</span></div>
+      <div class="stat"><span class="stat-num">€55k+</span><span class="stat-label">Avg. Starting Salary</span></div>
+      <div class="stat"><span class="stat-num">12mo</span><span class="stat-label">Prep Timeline</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- SECTION 1: UNIVERSITIES -->
+<section id="universities">
+  <div class="section-tag">Section 01</div>
+  <h2 class="section-title">University Overview</h2>
+  <p class="section-desc">Three world-class institutions offering specialized Embedded Systems Engineering programs — each with unique strengths, research labs, and industry connections.</p>
+
+  <div class="uni-grid reveal">
+
+    <!-- Freiburg -->
+    <div class="uni-card">
+      <div class="uni-card-img">
+        <div class="uni-img-placeholder">🏛️</div>
+        <div class="uni-card-img-overlay"></div>
+        <span class="uni-badge">#1 Baden-Württemberg</span>
+      </div>
+      <div class="uni-card-body">
+        <div class="uni-name">University of Freiburg</div>
+        <div class="uni-location">📍 Freiburg im Breisgau, Germany</div>
+        <p class="uni-desc">One of Germany's oldest and most prestigious universities (est. 1457), home to a dedicated M.Sc. in Embedded Systems Engineering — one of the few fully English-taught programs in Germany specifically designed for international engineers.</p>
+        <div class="tag-list">
+          <span class="tag tag-cyan">English-taught</span>
+          <span class="tag tag-purple">Research-focused</span>
+          <span class="tag tag-green">DAAD-listed</span>
+          <span class="tag tag-amber">Industry links</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- RPTU Kaiserslautern -->
+    <div class="uni-card">
+      <div class="uni-card-img">
+        <div class="uni-img-placeholder">🔬</div>
+        <div class="uni-card-img-overlay"></div>
+        <span class="uni-badge">RPTU Merged 2023</span>
+      </div>
+      <div class="uni-card-body">
+        <div class="uni-name">RPTU Kaiserslautern-Landau</div>
+        <div class="uni-location">📍 Kaiserslautern, Rhineland-Palatinate</div>
+        <p class="uni-desc">Formerly TU Kaiserslautern, now part of the Rheinland-Pfälzische Technische Universität. Renowned for its Computer Science and Electrical Engineering programs, with strong Fraunhofer Institute ties and a thriving tech ecosystem.</p>
+        <div class="tag-list">
+          <span class="tag tag-cyan">Fraunhofer Partner</span>
+          <span class="tag tag-purple">No Tuition</span>
+          <span class="tag tag-green">Strong CS+EE</span>
+          <span class="tag tag-amber">Distance Learning Option</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Chemnitz -->
+    <div class="uni-card">
+      <div class="uni-card-img">
+        <div class="uni-img-placeholder">⚙️</div>
+        <div class="uni-card-img-overlay"></div>
+        <span class="uni-badge">Industry-Integrated</span>
+      </div>
+      <div class="uni-card-body">
+        <div class="uni-name">Chemnitz University of Technology</div>
+        <div class="uni-location">📍 Chemnitz, Saxony</div>
+        <p class="uni-desc">A technical powerhouse with a dedicated M.Sc. in Embedded Systems program within the Faculty of Electrical Engineering. Known for its practical curriculum, automotive ties (Volkswagen, BMW nearby), and affordable living costs.</p>
+        <div class="tag-list">
+          <span class="tag tag-cyan">Dedicated ESE M.Sc.</span>
+          <span class="tag tag-purple">Automotive Focus</span>
+          <span class="tag tag-green">Low Cost of Living</span>
+          <span class="tag tag-amber">Strong Labs</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Detailed University Info -->
+  <div class="uni-detail-section reveal">
+
+    <div class="uni-detail-card">
+      <div class="uni-detail-header">
+        <div class="uni-num">01</div>
+        <div>
+          <h3>University of Freiburg — Deep Dive</h3>
+          <div style="font-size:0.8rem;color:var(--text3);font-family:'Space Mono',monospace;">M.Sc. Embedded Systems Engineering (English)</div>
+        </div>
+      </div>
+      <div class="uni-detail-body">
+        <p>The <strong>M.Sc. in Embedded Systems Engineering at Freiburg</strong> is a rare, fully English-taught program listed on the DAAD international database. It sits within the Faculty of Engineering (Technische Fakultät) and is built around real-time computing, hardware-software interfaces, and IoT systems.</p>
+
+        <h3 class="sub-heading">🔬 Research Labs & Strengths</h3>
+        <ul class="checklist">
+          <li><strong>Embedded Systems and Computer Architecture (ESCA) Lab</strong> — focus on FPGA, reconfigurable computing, and low-power embedded design</li>
+          <li><strong>Institute of Computer Science</strong> — deep learning integration with embedded hardware</li>
+          <li><strong>Microsystems Engineering Department</strong> — MEMS sensors, microelectronics fabrication</li>
+          <li><strong>Robotics & AI connections</strong> — collaboration with DFG-funded research groups</li>
+        </ul>
+
+        <h3 class="sub-heading">🏭 Industry Connections</h3>
+        <ul class="checklist">
+          <li>Proximity to France's tech corridor (BASF, Bosch satellite offices)</li>
+          <li>Baden-Württemberg innovation cluster — one of Germany's strongest automotive+tech regions</li>
+          <li>Career fairs with companies: Endress+Hauser, Sick AG, Wago</li>
+        </ul>
+
+        <div class="tip-box">
+          <span class="tip-icon">💡</span>
+          <div class="tip-content">
+            <div class="tip-title">Why Freiburg for Embedded Systems?</div>
+            <div class="tip-text">Freiburg's program is specifically designed for international ECE/CS graduates. The English-medium instruction removes the language barrier entirely, and the city has a high quality of life with a large international student community. It's ideal for students who want research exposure alongside coursework.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="uni-detail-card">
+      <div class="uni-detail-header">
+        <div class="uni-num" style="background:rgba(145,99,59,0.1);border-color:rgba(145,99,59,0.2);color:var(--accent2);">02</div>
+        <div>
+          <h3>RPTU Kaiserslautern — Deep Dive</h3>
+          <div style="font-size:0.8rem;color:var(--text3);font-family:'Space Mono',monospace;">Embedded Systems / Electrical Engineering Tracks</div>
+        </div>
+      </div>
+      <div class="uni-detail-body">
+        <p>RPTU Kaiserslautern is a technical university with a powerful research culture in computer science, embedded computing, and software engineering. The newly merged university (with Landau campus) brings even more resources. Students can pursue Embedded Systems focus through the Electrical Engineering or Computer Science M.Sc. streams.</p>
+
+        <h3 class="sub-heading">🔬 Research Labs & Strengths</h3>
+        <ul class="checklist">
+          <li><strong>Embedded Systems group (AG Falk)</strong> — focuses on real-time systems, WCET analysis, compiler optimization for embedded targets</li>
+          <li><strong>Fraunhofer IESE (Kaiserslautern)</strong> — one of Germany's leading software engineering research institutes, adjacent to campus</li>
+          <li><strong>Openembedded/Yocto ecosystem research</strong> — Linux on embedded hardware, IoT platform development</li>
+          <li><strong>Robotics Embedded Lab</strong> — sensor fusion, ROS integration, autonomous systems</li>
+        </ul>
+
+        <h3 class="sub-heading">🏭 Industry Connections</h3>
+        <ul class="checklist">
+          <li>Direct pipeline with Fraunhofer IESE for student research projects</li>
+          <li>Collaboration with IBM, SAP, and Deutsche Telekom on applied research</li>
+          <li>Strong ties with automotive Tier-1 suppliers in the Rhineland region</li>
+        </ul>
+
+        <div class="tip-box">
+          <span class="tip-icon">💡</span>
+          <div class="tip-content">
+            <div class="tip-title">Why RPTU for Embedded Systems?</div>
+            <div class="tip-text">Zero tuition fees + access to Fraunhofer IESE is a unique combination. If you're interested in the software side of embedded systems (RTOS, firmware architecture, model-driven development), this is arguably Germany's best option. The Fraunhofer connection also provides direct routes to industry research roles.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="uni-detail-card">
+      <div class="uni-detail-header">
+        <div class="uni-num" style="background:rgba(16,185,129,0.1);border-color:rgba(16,185,129,0.2);color:var(--accent3);">03</div>
+        <div>
+          <h3>TU Chemnitz — Deep Dive</h3>
+          <div style="font-size:0.8rem;color:var(--text3);font-family:'Space Mono',monospace;">M.Sc. Embedded Systems (Faculty of EE & IT)</div>
+        </div>
+      </div>
+      <div class="uni-detail-body">
+        <p>Chemnitz offers one of Germany's most structured and dedicated <strong>M.Sc. Embedded Systems</strong> programs. The Faculty of Electrical Engineering and Information Technology delivers a curriculum that spans digital hardware design, real-time software, and automotive systems — with strong practical lab components every semester.</p>
+
+        <h3 class="sub-heading">🔬 Research Labs & Strengths</h3>
+        <ul class="checklist">
+          <li><strong>Chair of Computer Engineering</strong> — FPGA-based systems, hardware accelerators, reconfigurable computing</li>
+          <li><strong>Automotive Software Engineering group</strong> — AUTOSAR, CAN bus, vehicle ECU development</li>
+          <li><strong>Smart Systems Lab</strong> — IoT, sensor integration, edge computing for industrial applications</li>
+          <li><strong>Circuit & System Design group</strong> — analog/digital mixed-signal systems</li>
+        </ul>
+
+        <h3 class="sub-heading">🏭 Industry Connections</h3>
+        <ul class="checklist">
+          <li>Saxony automotive cluster: Volkswagen Zwickau, BMW Leipzig, Porsche Leipzig within easy reach</li>
+          <li>Collaboration with Continental AG for embedded automotive projects</li>
+          <li>Partnership with Robert Bosch GmbH for firmware and ECU research</li>
+          <li>Regular internship placements at Infineon, NXP Semiconductors</li>
+        </ul>
+
+        <div class="tip-box">
+          <span class="tip-icon">💡</span>
+          <div class="tip-content">
+            <div class="tip-title">Why Chemnitz for Embedded Systems?</div>
+            <div class="tip-text">Chemnitz is the most affordable option with the most directly named "Embedded Systems" degree. It's ideal for students aiming for automotive careers — the proximity to VW, BMW, and Continental plants means real industry exposure during the degree. Living costs under €700/month make it financially manageable.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- SECTION 2: FEES -->
+<section id="fees">
+  <div class="section-tag">Section 02</div>
+  <h2 class="section-title">Fees & Cost Breakdown</h2>
+  <p class="section-desc">Realistic, detailed cost breakdown per university including tuition, semester contributions, living expenses, and all hidden costs you must plan for. INR values use an approximate rate of <strong>&euro;1 = &#8377;111</strong> as of May 2026, so keep a 5-10% buffer for exchange-rate changes.</p>
+
+  <div class="reveal">
+    <div class="uni-detail-card" style="margin-bottom:2rem;">
+      <div class="uni-detail-header">
+        <div style="font-family:'Syne',sans-serif;font-weight:800;">Quick INR Budget Summary</div>
+      </div>
+      <div class="uni-detail-body">
+        <table class="cost-table">
+          <thead>
+            <tr><th>University</th><th>Tuition / Year</th><th>Living + Fees / Year</th><th>Total / Year in INR</th><th>2-Year Estimate</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>University of Freiburg</td><td>~&#8377;3.33 lakh</td><td>~&#8377;11.15 lakh</td><td><strong>~&#8377;14.48 lakh</strong></td><td>~&#8377;28.96 lakh</td></tr>
+            <tr><td>RPTU Kaiserslautern</td><td>&#8377;0</td><td>~&#8377;9.02 lakh</td><td><strong>~&#8377;9.02 lakh</strong></td><td>~&#8377;18.04 lakh</td></tr>
+            <tr><td>TU Chemnitz</td><td>&#8377;0</td><td>~&#8377;7.93 lakh</td><td><strong>~&#8377;7.93 lakh</strong></td><td>~&#8377;15.86 lakh</td></tr>
+          </tbody>
+        </table>
+        <div class="tip-box" style="margin-top:1.5rem;">
+          <span class="tip-icon">&#8377;</span>
+          <div class="tip-content">
+            <div class="tip-title">Important Visa Money</div>
+            <div class="tip-text">For the German student visa, you must usually show a blocked account. Using &euro;11,208 as the planning amount, that is approximately <strong>&#8377;12.44 lakh</strong>. This is proof of living funds, not a university fee, but you must arrange it before the visa.</div>
+          </div>
+        </div>
+        <h3 class="sub-heading">Pre-Arrival Costs in INR</h3>
+        <table class="cost-table">
+          <thead>
+            <tr><th>Item</th><th>Euro Amount</th><th>Approx. INR</th><th>When You Need It</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Blocked account</td><td>&euro;11,208</td><td>~&#8377;12.44 lakh</td><td>Before visa appointment</td></tr>
+            <tr><td>Student visa fee</td><td>&euro;75</td><td>~&#8377;8,300</td><td>During visa application</td></tr>
+            <tr><td>IELTS / TOEFL</td><td>&euro;200-250</td><td>~&#8377;22,000-28,000</td><td>Before applications</td></tr>
+            <tr><td>Uni-Assist first application</td><td>&euro;75</td><td>~&#8377;8,300</td><td>During application submission</td></tr>
+            <tr><td>Each extra Uni-Assist application</td><td>&euro;30</td><td>~&#8377;3,300</td><td>During application submission</td></tr>
+            <tr><td>Document translation</td><td>&euro;100-300</td><td>~&#8377;11,000-33,000</td><td>Before application upload</td></tr>
+            <tr><td>Flight from India</td><td>&euro;400-800</td><td>~&#8377;44,000-89,000</td><td>After visa approval</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Freiburg Costs -->
+    <div class="uni-detail-card" style="margin-bottom:2rem;">
+      <div class="uni-detail-header">
+        <div class="uni-num">01</div>
+        <div><h3>University of Freiburg — Cost Breakdown</h3></div>
+      </div>
+      <div class="uni-detail-body">
+        <table class="cost-table">
+          <thead>
+            <tr><th>Cost Item</th><th>Per Semester</th><th>Per Year</th><th>Notes</th></tr>
+          </thead>
+          <tbody>
+            <tr class="highlight-row"><td>Tuition Fee (Non-EU)</td><td>~&#8377;1.67 lakh</td><td>~&#8377;3.33 lakh</td><td>Mandatory for non-EU students</td></tr>
+            <tr><td>Semester Contribution</td><td>~&#8377;17,800</td><td>~&#8377;35,500</td><td>Includes public transport in BW</td></tr>
+            <tr><td>Rent (student housing)</td><td>~&#8377;3.00 lakh</td><td>~&#8377;5.99 lakh</td><td>Approx. &#8377;50,000-67,000/month</td></tr>
+            <tr><td>Food & Groceries</td><td>~&#8377;1.67 lakh</td><td>~&#8377;3.33 lakh</td><td>Approx. &#8377;27,750/month</td></tr>
+            <tr><td>Transport (included)</td><td>&#8377;0</td><td>&#8377;0</td><td>Free with semester card in BW</td></tr>
+            <tr><td>Books & Supplies</td><td>~&#8377;22,200</td><td>~&#8377;44,400</td><td>Many PDFs free from uni</td></tr>
+            <tr><td>Health Insurance</td><td>~&#8377;51,300</td><td>~&#8377;1.03 lakh</td><td>Approx. &#8377;8,550/month</td></tr>
+            <tr class="total-row"><td><strong>Total</strong></td><td><strong>~&#8377;7.22 lakh</strong></td><td><strong>~&#8377;14.48 lakh</strong></td><td>Minimum realistic budget</td></tr>
+          </tbody>
+        </table>
+
+        <div class="two-col" style="margin-top:1.5rem;">
+          <div>
+            <h3 class="sub-heading">🔒 Pre-Arrival One-Time Costs</h3>
+            <ul class="checklist">
+              <li><strong>Blocked Account:</strong> €11,208 required (2024 amount for visa)</li>
+              <li><strong>Student Visa Fee:</strong> €75</li>
+              <li><strong>IELTS/TOEFL Test:</strong> ~€200–250</li>
+              <li><strong>Uni-Assist Application:</strong> €75 first application, €30 each additional</li>
+              <li><strong>Translation of Documents:</strong> ~€100–300</li>
+              <li><strong>Flight to Germany:</strong> ~€400–800 (from India)</li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="sub-heading">💡 Cost-Saving Tips</h3>
+            <ul class="checklist">
+              <li>Apply for Studierendenwerk housing (waitlist — apply early)</li>
+              <li>Use Mensa (university cafeteria) — meals from €2.50</li>
+              <li>Semester card covers all public transport in Baden-Württemberg</li>
+              <li>DAAD scholarships available — up to €850/month stipend</li>
+              <li>Student discounts on software, museums, public services</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RPTU Costs -->
+    <div class="uni-detail-card" style="margin-bottom:2rem;">
+      <div class="uni-detail-header">
+        <div class="uni-num" style="background:rgba(145,99,59,0.1);border-color:rgba(145,99,59,0.2);color:var(--accent2);">02</div>
+        <div><h3>RPTU Kaiserslautern — Cost Breakdown</h3></div>
+      </div>
+      <div class="uni-detail-body">
+        <table class="cost-table">
+          <thead>
+            <tr><th>Cost Item</th><th>Per Semester</th><th>Per Year</th><th>Notes</th></tr>
+          </thead>
+          <tbody>
+            <tr class="highlight-row"><td>Tuition Fee</td><td>&#8377;0</td><td>&#8377;0</td><td>FREE - no tuition for all students</td></tr>
+            <tr><td>Semester Contribution</td><td>~&#8377;33,300</td><td>~&#8377;66,600</td><td>Includes local transport pass</td></tr>
+            <tr><td>Rent</td><td>~&#8377;2.00 lakh</td><td>~&#8377;4.00 lakh</td><td>Approx. &#8377;33,000-50,000/month</td></tr>
+            <tr><td>Food & Groceries</td><td>~&#8377;1.50 lakh</td><td>~&#8377;3.00 lakh</td><td>Approx. &#8377;25,000/month, Mensa available</td></tr>
+            <tr><td>Books & Supplies</td><td>~&#8377;16,700</td><td>~&#8377;33,300</td><td></td></tr>
+            <tr><td>Health Insurance</td><td>~&#8377;51,300</td><td>~&#8377;1.03 lakh</td><td>Approx. &#8377;8,550/month mandatory</td></tr>
+            <tr class="total-row"><td><strong>Total</strong></td><td><strong>~&#8377;4.51 lakh</strong></td><td><strong>~&#8377;9.02 lakh</strong></td><td>One of the cheapest quality options</td></tr>
+          </tbody>
+        </table>
+        <div class="tip-box" style="margin-top:1.5rem;">
+          <span class="tip-icon">🎯</span>
+          <div class="tip-content">
+            <div class="tip-title">Kaiserslautern Budget Advantage</div>
+            <div class="tip-text">RPTU is the most affordable option among the three — no tuition + low city cost of living means you could manage with ~€700/month. Combined with DAAD scholarship potential, this can be nearly self-funding for high-achieving students.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Chemnitz Costs -->
+    <div class="uni-detail-card">
+      <div class="uni-detail-header">
+        <div class="uni-num" style="background:rgba(16,185,129,0.1);border-color:rgba(16,185,129,0.2);color:var(--accent3);">03</div>
+        <div><h3>TU Chemnitz — Cost Breakdown</h3></div>
+      </div>
+      <div class="uni-detail-body">
+        <table class="cost-table">
+          <thead>
+            <tr><th>Cost Item</th><th>Per Semester</th><th>Per Year</th><th>Notes</th></tr>
+          </thead>
+          <tbody>
+            <tr class="highlight-row"><td>Tuition Fee</td><td>&#8377;0</td><td>&#8377;0</td><td>FREE - Saxony state university</td></tr>
+            <tr><td>Semester Contribution</td><td>~&#8377;28,900</td><td>~&#8377;57,700</td><td>Includes regional transport</td></tr>
+            <tr><td>Rent</td><td>~&#8377;1.67 lakh</td><td>~&#8377;3.33 lakh</td><td>Approx. &#8377;27,750-39,000/month</td></tr>
+            <tr><td>Food & Groceries</td><td>~&#8377;1.33 lakh</td><td>~&#8377;2.66 lakh</td><td>Approx. &#8377;22,200/month, Saxony is cheaper</td></tr>
+            <tr><td>Books & Supplies</td><td>~&#8377;16,700</td><td>~&#8377;33,300</td><td></td></tr>
+            <tr><td>Health Insurance</td><td>~&#8377;51,300</td><td>~&#8377;1.03 lakh</td><td></td></tr>
+            <tr class="total-row"><td><strong>Total</strong></td><td><strong>~&#8377;3.97 lakh</strong></td><td><strong>~&#8377;7.93 lakh</strong></td><td>Most affordable option overall</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- SECTION 3: SYLLABUS -->
+<section id="syllabus">
+  <div class="section-tag">Section 03</div>
+  <h2 class="section-title">Complete Syllabus Breakdown</h2>
+  <p class="section-desc">Semester-wise subject breakdown for each university, with explanations of what each subject builds in terms of skills and career relevance.</p>
+
+  <div class="reveal">
+
+    <!-- Freiburg Syllabus -->
+    <div class="uni-detail-card" style="margin-bottom:2rem;">
+      <div class="uni-detail-header">
+        <div class="uni-num">01</div>
+        <div><h3>University of Freiburg — M.Sc. ESE Syllabus</h3></div>
+      </div>
+      <div class="uni-detail-body">
+        <div class="sem-grid">
+          <div class="sem-card">
+            <div class="sem-label">Semester 1</div>
+            <ul class="sem-subjects">
+              <li>Introduction to Embedded Systems</li>
+              <li>Real-Time Systems</li>
+              <li>Computer Architecture</li>
+              <li>Digital System Design (VHDL/Verilog)</li>
+              <li>Math for Engineers (refresher)</li>
+            </ul>
+          </div>
+          <div class="sem-card">
+            <div class="sem-label">Semester 2</div>
+            <ul class="sem-subjects">
+              <li>Embedded Operating Systems</li>
+              <li>Hardware-Software Co-design</li>
+              <li>Wireless Sensor Networks</li>
+              <li>Safety-Critical Systems</li>
+              <li>Advanced Microcontroller Lab</li>
+            </ul>
+          </div>
+          <div class="sem-card">
+            <div class="sem-label">Semester 3</div>
+            <ul class="sem-subjects">
+              <li>IoT Architectures & Protocols</li>
+              <li>Machine Learning on Edge Devices</li>
+              <li>Elective 1 (FPGA / Robotics / AI)</li>
+              <li>Elective 2 (Security / Power)</li>
+              <li>Research Project (Group)</li>
+            </ul>
+          </div>
+          <div class="sem-card">
+            <div class="sem-label">Semester 4</div>
+            <ul class="sem-subjects">
+              <li>Master's Thesis (6 months)</li>
+              <li>Thesis Seminar</li>
+              <li>Industry Colloquium</li>
+            </ul>
+          </div>
+        </div>
+
+        <h3 class="sub-heading">📘 Subject Skill Map</h3>
+        <div class="two-col">
+          <div>
+            <div class="skill-bar-wrap"><div class="skill-bar-label"><span>Real-Time Systems</span><strong>RTOS, scheduling, timing</strong></div><div class="skill-bar-bg"><div class="skill-bar-fill" style="width:90%"></div></div></div>
+            <div class="skill-bar-wrap"><div class="skill-bar-label"><span>HW-SW Co-design</span><strong>SystemC, ARM+FPGA</strong></div><div class="skill-bar-bg"><div class="skill-bar-fill" style="width:85%"></div></div></div>
+            <div class="skill-bar-wrap"><div class="skill-bar-label"><span>Digital System Design</span><strong>VHDL, synthesis, timing</strong></div><div class="skill-bar-bg"><div class="skill-bar-fill" style="width:80%"></div></div></div>
+          </div>
+          <div>
+            <div class="skill-bar-wrap"><div class="skill-bar-label"><span>IoT Architectures</span><strong>MQTT, Zigbee, LoRa</strong></div><div class="skill-bar-bg"><div class="skill-bar-fill" style="width:75%"></div></div></div>
+            <div class="skill-bar-wrap"><div class="skill-bar-label"><span>Edge ML</span><strong>TensorFlow Lite, MCU deployment</strong></div><div class="skill-bar-bg"><div class="skill-bar-fill" style="width:70%"></div></div></div>
+            <div class="skill-bar-wrap"><div class="skill-bar-label"><span>Safety-Critical Systems</span><strong>IEC 61508, FMEA, testing</strong></div><div class="skill-bar-bg"><div class="skill-bar-fill" style="width:78%"></div></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RPTU Syllabus -->
+    <div class="uni-detail-card" style="margin-bottom:2rem;">
+      <div class="uni-detail-header">
+        <div class="uni-num" style="background:rgba(145,99,59,0.1);border-color:rgba(145,99,59,0.2);color:var(--accent2);">02</div>
+        <div><h3>RPTU Kaiserslautern — Embedded Systems Focus Track</h3></div>
+      </div>
+      <div class="uni-detail-body">
+        <div class="sem-grid">
+          <div class="sem-card">
+            <div class="sem-label">Semester 1</div>
+            <ul class="sem-subjects">
+              <li>Embedded Systems (Core)</li>
+              <li>Real-Time Systems & Scheduling</li>
+              <li>Compiler Construction for Embedded</li>
+              <li>Computer Networks</li>
+              <li>Advanced Algorithms</li>
+            </ul>
+          </div>
+          <div class="sem-card">
+            <div class="sem-label">Semester 2</div>
+            <ul class="sem-subjects">
+              <li>Model-Driven Software Engineering</li>
+              <li>Embedded Linux & Device Drivers</li>
+              <li>Formal Verification Methods</li>
+              <li>WCET Analysis & Timing Guarantees</li>
+              <li>Embedded Systems Lab</li>
+            </ul>
+          </div>
+          <div class="sem-card">
+            <div class="sem-label">Semester 3</div>
+            <ul class="sem-subjects">
+              <li>Software-Defined Networking</li>
+              <li>Elective: Autonomous Systems</li>
+              <li>Elective: Cyber-Physical Systems</li>
+              <li>Research Seminar (Fraunhofer)</li>
+              <li>Internship (optional, 3 months)</li>
+            </ul>
+          </div>
+          <div class="sem-card">
+            <div class="sem-label">Semester 4</div>
+            <ul class="sem-subjects">
+              <li>Master's Thesis</li>
+              <li>Thesis Colloquium</li>
+              <li>Final Presentation</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="tip-box" style="margin-top:1.5rem;">
+          <span class="tip-icon">⚡</span>
+          <div class="tip-content">
+            <div class="tip-title">RPTU's Unique Strength: Software-Heavy Embedded</div>
+            <div class="tip-text">RPTU's curriculum uniquely bridges embedded hardware with formal software engineering methods — WCET analysis, model-driven development, and formal verification are skills that command high salaries in safety-critical industries (aerospace, medical, automotive).</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Chemnitz Syllabus -->
+    <div class="uni-detail-card">
+      <div class="uni-detail-header">
+        <div class="uni-num" style="background:rgba(16,185,129,0.1);border-color:rgba(16,185,129,0.2);color:var(--accent3);">03</div>
+        <div><h3>TU Chemnitz — M.Sc. Embedded Systems Syllabus</h3></div>
+      </div>
+      <div class="uni-detail-body">
+        <div class="sem-grid">
+          <div class="sem-card">
+            <div class="sem-label">Semester 1</div>
+            <ul class="sem-subjects">
+              <li>Embedded Systems Fundamentals</li>
+              <li>Digital Systems & FPGA Design</li>
+              <li>Real-Time Operating Systems</li>
+              <li>Microprocessor Technology</li>
+              <li>Signal Processing for Embedded</li>
+            </ul>
+          </div>
+          <div class="sem-card">
+            <div class="sem-label">Semester 2</div>
+            <ul class="sem-subjects">
+              <li>Automotive Embedded Systems</li>
+              <li>Hardware-Software Co-design</li>
+              <li>PCB Design & EMC</li>
+              <li>Communication Protocols (CAN, LIN)</li>
+              <li>Embedded Systems Lab (mandatory)</li>
+            </ul>
+          </div>
+          <div class="sem-card">
+            <div class="sem-label">Semester 3</div>
+            <ul class="sem-subjects">
+              <li>AUTOSAR Architecture</li>
+              <li>Functional Safety (ISO 26262)</li>
+              <li>Elective: Power Electronics</li>
+              <li>Elective: Machine Learning Embedded</li>
+              <li>Industrial Project (with company)</li>
+            </ul>
+          </div>
+          <div class="sem-card">
+            <div class="sem-label">Semester 4</div>
+            <ul class="sem-subjects">
+              <li>Master's Thesis (6 months)</li>
+              <li>Thesis Defense</li>
+              <li>Research Colloquium</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="tip-box" style="margin-top:1.5rem;">
+          <span class="tip-icon">🚗</span>
+          <div class="tip-content">
+            <div class="tip-title">Chemnitz's Unique Strength: Automotive Embedded</div>
+            <div class="tip-text">ISO 26262, AUTOSAR, CAN/LIN protocols — Chemnitz is the only program among the three that goes deep into automotive-specific embedded standards. If you want to work at Bosch, Continental, or a German car OEM, this curriculum is purpose-built for that career path.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- SECTION 4: ELIGIBILITY -->
+<section id="eligibility">
+  <div class="section-tag">Section 04</div>
+  <h2 class="section-title">Eligibility & Requirements</h2>
+  <p class="section-desc">Complete eligibility requirements for all three universities — degrees, CGPA cutoffs, language scores, and additional criteria.</p>
+
+  <div class="reveal">
+    <div class="req-grid" style="margin-bottom:2rem;">
+      <div class="req-card">
+        <span class="req-icon">🎓</span>
+        <div class="req-label">Required Degree</div>
+        <div class="req-value">B.E. / B.Tech</div>
+        <div class="req-note">ECE, EEE, CSE, or related</div>
+      </div>
+      <div class="req-card">
+        <span class="req-icon">📊</span>
+        <div class="req-label">Minimum CGPA</div>
+        <div class="req-value">6.5–7.5 / 10</div>
+        <div class="req-note">Varies by university; 7+ recommended</div>
+      </div>
+      <div class="req-card">
+        <span class="req-icon">🗣️</span>
+        <div class="req-label">English (IELTS)</div>
+        <div class="req-value">6.5 – 7.0</div>
+        <div class="req-note">TOEFL 90+ also accepted</div>
+      </div>
+      <div class="req-card">
+        <span class="req-icon">🇩🇪</span>
+        <div class="req-label">German Language</div>
+        <div class="req-value">A1 – B2</div>
+        <div class="req-note">Optional for English programs; B1 helps for daily life</div>
+      </div>
+      <div class="req-card">
+        <span class="req-icon">📝</span>
+        <div class="req-label">GRE Score</div>
+        <div class="req-value">Not required</div>
+        <div class="req-note">But 320+ can strengthen application</div>
+      </div>
+      <div class="req-card">
+        <span class="req-icon">💼</span>
+        <div class="req-label">Work Experience</div>
+        <div class="req-value">Not mandatory</div>
+        <div class="req-note">Internships strongly preferred</div>
+      </div>
+    </div>
+
+    <div class="uni-detail-card" style="margin-bottom:2rem;">
+      <div class="uni-detail-header">
+        <div style="font-family:'Syne',sans-serif;font-weight:800;">How to Get Admission by Marks / CGPA</div>
+      </div>
+      <div class="uni-detail-body">
+        <p>German universities mostly check whether your bachelor's subjects match the master's program, then they compare grades, English score, documents, SOP, and technical projects. CGPA is important, but it is not the only factor.</p>
+        <table class="cost-table">
+          <thead>
+            <tr><th>Profile</th><th>Indian Marks / CGPA</th><th>Your Admission Position</th><th>What You Must Add</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Very Strong</strong></td><td>80%+ or 8.0+ CGPA</td><td>Competitive for Freiburg, RPTU, and Chemnitz</td><td>IELTS 7.0+, strong SOP, 2-3 embedded projects</td></tr>
+            <tr><td><strong>Strong</strong></td><td>75-80% or 7.5-8.0 CGPA</td><td>Good chance at RPTU/Chemnitz; Freiburg possible</td><td>Show STM32/RTOS/CAN/FPGA projects and targeted SOP</td></tr>
+            <tr><td><strong>Decent</strong></td><td>70-75% or 7.0-7.5 CGPA</td><td>Good target for Chemnitz; RPTU possible; Freiburg ambitious</td><td>IELTS 6.5-7.0, excellent project portfolio, explain any weak semesters</td></tr>
+            <tr><td><strong>Borderline</strong></td><td>65-70% or 6.5-7.0 CGPA</td><td>Chemnitz/backups more realistic; RPTU depends on subjects and projects</td><td>Apply broadly, build 3+ serious projects, get strong LORs</td></tr>
+            <tr><td><strong>Weak for these 3</strong></td><td>Below 65% or below 6.5 CGPA</td><td>Difficult for these universities unless profile is exceptional</td><td>Target applied universities, add work experience/certifications, improve test scores</td></tr>
+          </tbody>
+        </table>
+
+        <div class="two-col" style="margin-top:1.5rem;">
+          <div>
+            <h3 class="sub-heading">Minimum Target by University</h3>
+            <ul class="checklist">
+              <li><strong>Freiburg:</strong> Aim for 75%+ or 7.5+ CGPA. Below this, you need very strong projects and SOP.</li>
+              <li><strong>RPTU Kaiserslautern:</strong> Aim for 70%+ or 7.0+ CGPA with relevant CS/ECE subjects.</li>
+              <li><strong>TU Chemnitz:</strong> Aim for 65-70%+ or 6.5-7.0+ CGPA, especially with ECE/EEE background.</li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="sub-heading">Marks Alone Are Not Enough</h3>
+            <ul class="checklist">
+              <li><strong>Subject match:</strong> Microprocessors, digital electronics, C/C++, computer architecture, signals, control systems help a lot.</li>
+              <li><strong>English score:</strong> Keep IELTS at 6.5 minimum; 7.0 is safer for competitive programs.</li>
+              <li><strong>Projects:</strong> At least 2 complete embedded projects on GitHub with circuit, code, photos, and demo video.</li>
+              <li><strong>SOP:</strong> Must explain why embedded systems, why that university, and what career path you want.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="warn-box" style="margin-top:1.5rem;">
+          <span class="tip-icon">!</span>
+          <div class="tip-content">
+            <div class="tip-title">CGPA Conversion Note</div>
+            <div class="tip-text">Do not convert your CGPA casually in the application. German universities or Uni-Assist may use their own conversion method. Use these marks/CGPA ranges only for planning your chances.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="uni-detail-card">
+      <div class="uni-detail-header">
+        <div style="font-family:'Syne',sans-serif;font-weight:800;">University-Specific Requirements</div>
+      </div>
+      <div class="uni-detail-body">
+        <div style="display:grid;gap:1.5rem;">
+
+          <div>
+            <h3 class="sub-heading">🏛️ University of Freiburg</h3>
+            <ul class="checklist">
+              <li><strong>Degree:</strong> B.Sc./B.E. in ECE, EEE, CSE, Mechatronics, or equivalent (min. 3-year degree)</li>
+              <li><strong>CGPA:</strong> No official minimum, but competitive applicants have 70%+ equivalent (7/10 or above)</li>
+              <li><strong>English:</strong> IELTS 6.5 overall (no band below 5.5) OR TOEFL iBT 88+</li>
+              <li><strong>German:</strong> Not required for the English program</li>
+              <li><strong>Application via:</strong> Uni-Assist portal — processed externally</li>
+              <li><strong>Deadline:</strong> Winter semester (Oct start) — May 31; Summer not always available</li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 class="sub-heading">🔬 RPTU Kaiserslautern</h3>
+            <ul class="checklist">
+              <li><strong>Degree:</strong> B.Sc. in Computer Science, Electrical Engineering, or closely related field</li>
+              <li><strong>CGPA:</strong> German "gut" equivalent (roughly 65–70% or 2.5 German grade)</li>
+              <li><strong>English:</strong> IELTS 6.0+ or TOEFL 80+; some programs may require 6.5</li>
+              <li><strong>German:</strong> Not required for English-track; German courses offered on campus</li>
+              <li><strong>Application via:</strong> Direct online portal (no Uni-Assist for most programs)</li>
+              <li><strong>Deadline:</strong> Winter semester — July 15; Summer — January 15</li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 class="sub-heading">⚙️ TU Chemnitz</h3>
+            <ul class="checklist">
+              <li><strong>Degree:</strong> B.Sc./B.E. in Electrical Engineering, Electronics, Computer Engineering</li>
+              <li><strong>CGPA:</strong> At least "good" in relevant technical subjects; overall 65%+ equivalent</li>
+              <li><strong>English:</strong> IELTS 6.5 or TOEFL 90 for English-medium track</li>
+              <li><strong>German:</strong> Some modules taught in German — DSH-2 or TestDaF 4 may be requested</li>
+              <li><strong>Application via:</strong> Uni-Assist for first application; then direct to university</li>
+              <li><strong>Deadline:</strong> Winter semester — July 15; Summer semester — January 15</li>
+            </ul>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <div class="warn-box">
+      <span class="tip-icon">⚠️</span>
+      <div class="tip-content">
+        <div class="tip-title">Important: Degree Equivalency (APS Certificate)</div>
+        <div class="tip-text">Indian students applying to German universities are <strong>required to obtain an APS (Academic Evaluation Centre) Certificate</strong> verifying their degrees. This process takes 4–8 weeks and costs approximately ₹6,000–8,000. Start this early — without APS, your application cannot be processed. Book your appointment at the German Consulate's APS India office.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- SECTION 5: PREPARATION -->
+<section id="preparation">
+  <div class="section-tag">Section 05</div>
+  <h2 class="section-title">What to Prepare — Full Strategy</h2>
+  <p class="section-desc">The complete technical and academic preparation roadmap. Master these skills and your application profile — and your degree itself — will be significantly stronger.</p>
+
+  <div class="skill-grid reveal">
+
+    <div class="skill-card">
+      <div class="skill-icon">💻</div>
+      <div class="skill-title">C / C++ Programming</div>
+      <div class="skill-desc">The backbone of embedded software. You MUST be comfortable with pointers, memory management, bitwise operations, and hardware register access.</div>
+      <ul class="skill-items">
+        <li>Bare-metal C for microcontrollers</li>
+        <li>Pointer arithmetic & memory maps</li>
+        <li>Interrupt service routines (ISRs)</li>
+        <li>C++ for RTOS applications</li>
+        <li>Makefile & toolchain usage</li>
+      </ul>
+    </div>
+
+    <div class="skill-card">
+      <div class="skill-icon">🤖</div>
+      <div class="skill-title">Microcontrollers & Platforms</div>
+      <div class="skill-desc">Practical hardware experience is non-negotiable. Start with Arduino, progress to STM32, and understand ARM Cortex architectures.</div>
+      <ul class="skill-items">
+        <li>Arduino (AVR) — entry level</li>
+        <li>STM32 (ARM Cortex-M) — essential</li>
+        <li>ESP32 (WiFi + BLE IoT) — trendy</li>
+        <li>Raspberry Pi (Linux embedded)</li>
+        <li>FPGA basics (Xilinx/Altera)</li>
+      </ul>
+    </div>
+
+    <div class="skill-card">
+      <div class="skill-icon">⏱️</div>
+      <div class="skill-title">RTOS & Real-Time Programming</div>
+      <div class="skill-desc">Understanding of FreeRTOS is crucial. Learn task scheduling, semaphores, mutexes, and timing guarantees — heavily tested concepts in interviews too.</div>
+      <ul class="skill-items">
+        <li>FreeRTOS tasks & queues</li>
+        <li>Priority-based scheduling</li>
+        <li>Semaphores & mutexes</li>
+        <li>Watchdog timers</li>
+        <li>Zephyr RTOS (growing in industry)</li>
+      </ul>
+    </div>
+
+    <div class="skill-card">
+      <div class="skill-icon">📡</div>
+      <div class="skill-title">Communication Protocols</div>
+      <div class="skill-desc">Embedded systems communicate constantly. Master the protocols at both hardware and software level.</div>
+      <ul class="skill-items">
+        <li>UART, SPI, I2C (basics)</li>
+        <li>CAN Bus (automotive)</li>
+        <li>MQTT, CoAP (IoT)</li>
+        <li>Ethernet / TCP-IP stack</li>
+        <li>Bluetooth LE & Zigbee</li>
+      </ul>
+    </div>
+
+    <div class="skill-card">
+      <div class="skill-icon">🔌</div>
+      <div class="skill-title">Digital Electronics & HDL</div>
+      <div class="skill-desc">Boolean logic, FSMs, and hardware description languages — these form the bridge between hardware and software engineering.</div>
+      <ul class="skill-items">
+        <li>VHDL or Verilog basics</li>
+        <li>Finite State Machines (FSM)</li>
+        <li>Logic synthesis on FPGA</li>
+        <li>Timing diagrams & analysis</li>
+        <li>Simulation (ModelSim / GHDL)</li>
+      </ul>
+    </div>
+
+    <div class="skill-card">
+      <div class="skill-icon">🔧</div>
+      <div class="skill-title">Development Tools</div>
+      <div class="skill-desc">Modern embedded development requires fluency with professional toolchains. These are industry-standard.</div>
+      <ul class="skill-items">
+        <li>GCC ARM cross-compiler</li>
+        <li>GDB (GNU Debugger)</li>
+        <li>STM32CubeIDE / PlatformIO</li>
+        <li>JTAG / SWD debugging</li>
+        <li>Git version control (essential)</li>
+      </ul>
+    </div>
+
+    <div class="skill-card">
+      <div class="skill-icon">📐</div>
+      <div class="skill-title">Core Academic Subjects</div>
+      <div class="skill-desc">Refresh or strengthen these — they appear directly in the coursework and admissions assessments.</div>
+      <ul class="skill-items">
+        <li>Signals & Systems (Fourier, Laplace)</li>
+        <li>Control Systems basics</li>
+        <li>Computer Architecture</li>
+        <li>Data Structures & Algorithms</li>
+        <li>Probability & Linear Algebra</li>
+      </ul>
+    </div>
+
+    <div class="skill-card">
+      <div class="skill-icon">🐧</div>
+      <div class="skill-title">Embedded Linux</div>
+      <div class="skill-desc">Higher-end embedded systems run Linux. Understanding the kernel, device drivers, and Yocto build system sets you apart.</div>
+      <ul class="skill-items">
+        <li>Linux command line mastery</li>
+        <li>Device driver basics (kernel modules)</li>
+        <li>Yocto / Buildroot cross-compilation</li>
+        <li>U-Boot bootloader</li>
+        <li>systemd, init systems</li>
+      </ul>
+    </div>
+
+  </div>
+
+  <h3 class="sub-heading reveal" style="margin-top:3rem;">📚 Recommended Learning Resources</h3>
+  <div class="two-col reveal">
+    <div>
+      <h4 style="font-family:'Syne',sans-serif;margin-bottom:0.75rem;font-size:0.95rem;">Books (Must-Read)</h4>
+      <ul class="checklist">
+        <li><strong>"Making Embedded Systems" — Elecia White</strong> (O'Reilly) — best practical intro</li>
+        <li><strong>"Programming Embedded Systems" — Michael Barr</strong> — C programming deep dive</li>
+        <li><strong>"Using the FreeRTOS Real Time Kernel" — Richard Barry</strong> — free PDF from FreeRTOS.org</li>
+        <li><strong>"Digital Design and Computer Architecture" — Harris & Harris</strong> — HDL + architecture</li>
+        <li><strong>"Computer Organization and Design ARM Edition" — Patterson & Hennessy</strong></li>
+      </ul>
+    </div>
+    <div>
+      <h4 style="font-family:'Syne',sans-serif;margin-bottom:0.75rem;font-size:0.95rem;">Online Courses</h4>
+      <ul class="checklist">
+        <li><strong>Coursera: Introduction to Embedded Systems (Univ. Colorado)</strong> — 5-course specialization</li>
+        <li><strong>Udemy: Embedded C Programming (Kiran Nayak)</strong> — highly rated</li>
+        <li><strong>edX: Embedded Systems — Shape the World (UT Austin)</strong> — free, excellent</li>
+        <li><strong>Udemy: FreeRTOS Course (FastBit Embedded Brain Academy)</strong></li>
+        <li><strong>YouTube: Phil's Lab</strong> — STM32, KiCad PCB design tutorials</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- SECTION 6: PROJECTS -->
+<section id="projects">
+  <div class="section-tag">Section 06</div>
+  <h2 class="section-title">Projects You Must Build</h2>
+  <p class="section-desc">8 high-impact projects progressing from beginner to advanced. Each project is chosen specifically to impress German university admission committees and interviewers.</p>
+
+  <div class="project-list reveal">
+
+    <div class="project-card">
+      <div class="project-num">01</div>
+      <div class="project-info">
+        <div class="project-title">Smart IoT Environmental Monitor <span class="diff-badge diff-beginner">Beginner</span></div>
+        <div class="project-desc">Build a WiFi-connected sensor node using ESP32 that reads temperature, humidity, CO₂, and air quality. Push data to MQTT broker (like HiveMQ) and display on a Grafana dashboard. Implement deep-sleep for battery optimization.</div>
+        <div class="project-meta">
+          <span class="project-meta-item">🔧 <strong>Tools:</strong> ESP32, DHT22, MQ135, Arduino IDE, MQTT, Grafana</span>
+          <span class="project-meta-item">💡 <strong>Skills:</strong> IoT protocols, sensor integration, power management, dashboards</span>
+          <span class="project-meta-item">🎓 <strong>Why it helps:</strong> Shows IoT fundamentals — directly relevant to all three programs' IoT modules</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-num">02</div>
+      <div class="project-info">
+        <div class="project-title">FreeRTOS Multi-Task Scheduler on STM32 <span class="diff-badge diff-beginner">Beginner</span></div>
+        <div class="project-desc">Implement a multi-tasking embedded application using FreeRTOS on an STM32 Nucleo board. Create producer-consumer pattern with queues, implement priority inversion demonstration, and log task timing to UART.</div>
+        <div class="project-meta">
+          <span class="project-meta-item">🔧 <strong>Tools:</strong> STM32 Nucleo, STM32CubeIDE, FreeRTOS, PuTTY/minicom</span>
+          <span class="project-meta-item">💡 <strong>Skills:</strong> RTOS, task scheduling, inter-task communication, debugging</span>
+          <span class="project-meta-item">🎓 <strong>Why it helps:</strong> Real-Time Systems is a core module at all 3 universities — this is textbook applied</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-num">03</div>
+      <div class="project-info">
+        <div class="project-title">UART Bootloader from Scratch <span class="diff-badge diff-intermediate">Intermediate</span></div>
+        <div class="project-desc">Write a custom bootloader for an STM32 microcontroller that receives firmware updates over UART using XMODEM protocol. Implement CRC verification, flash write/erase, and jump-to-application logic from scratch in bare-metal C.</div>
+        <div class="project-meta">
+          <span class="project-meta-item">🔧 <strong>Tools:</strong> STM32, GCC ARM, linker scripts, bare-metal C, oscilloscope</span>
+          <span class="project-meta-item">💡 <strong>Skills:</strong> Memory maps, linker scripts, flash programming, boot sequence</span>
+          <span class="project-meta-item">🎓 <strong>Why it helps:</strong> Demonstrates deep hardware knowledge — exceptional for SOP and interviews</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-num">04</div>
+      <div class="project-info">
+        <div class="project-title">Custom PCB Design: Motor Control Board <span class="diff-badge diff-intermediate">Intermediate</span></div>
+        <div class="project-desc">Design a 2-layer PCB using KiCad for a brushless DC motor controller. Include STM32 as the main controller, gate drivers, current sensing, and CAN bus interface. Have it manufactured via JLCPCB or PCBWay.</div>
+        <div class="project-meta">
+          <span class="project-meta-item">🔧 <strong>Tools:</strong> KiCad, STM32, DRV8301 gate driver, JLCPCB, oscilloscope</span>
+          <span class="project-meta-item">💡 <strong>Skills:</strong> Schematic design, PCB layout, EMC considerations, motor control</span>
+          <span class="project-meta-item">🎓 <strong>Why it helps:</strong> Hardware design skills are rare — a physical PCB photo in your portfolio is memorable</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-num">05</div>
+      <div class="project-info">
+        <div class="project-title">TensorFlow Lite Gesture Recognizer on Arduino Nano BLE <span class="diff-badge diff-intermediate">Intermediate</span></div>
+        <div class="project-desc">Train a gesture recognition model (accelerometer data) using TensorFlow on desktop, convert to TFLite, and deploy to Arduino Nano 33 BLE Sense. Achieve real-time inference under 100ms with <50KB model size.</div>
+        <div class="project-meta">
+          <span class="project-meta-item">🔧 <strong>Tools:</strong> Arduino Nano 33 BLE, TensorFlow, Python, Edge Impulse</span>
+          <span class="project-meta-item">💡 <strong>Skills:</strong> TinyML, model optimization, quantization, MCU deployment</span>
+          <span class="project-meta-item">🎓 <strong>Why it helps:</strong> Edge ML is a growing module at Freiburg — this shows you're already ahead</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-num">06</div>
+      <div class="project-info">
+        <div class="project-title">FPGA-Based Digital Lock with VHDL <span class="diff-badge diff-intermediate">Intermediate</span></div>
+        <div class="project-desc">Design a combination lock finite state machine in VHDL, synthesize it on a Xilinx Basys 3 or Nexys A7 FPGA board. Implement debouncing, 7-segment display output, and attempt lockout logic. Add AES encryption layer.</div>
+        <div class="project-meta">
+          <span class="project-meta-item">🔧 <strong>Tools:</strong> Xilinx Basys3, Vivado, VHDL, ModelSim for simulation</span>
+          <span class="project-meta-item">💡 <strong>Skills:</strong> HDL design, FSM, synthesis, hardware verification</span>
+          <span class="project-meta-item">🎓 <strong>Why it helps:</strong> Digital Systems Design is core at all programs — demonstrates HDL competence</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-num">07</div>
+      <div class="project-info">
+        <div class="project-title">CAN Bus Vehicle Data Logger <span class="diff-badge diff-advanced">Advanced</span></div>
+        <div class="project-desc">Build a CAN bus data logger using STM32 + MCP2515 that reads OBD-II data from a real vehicle (or simulated ECUs). Log data to SD card in CSV format, implement DTC fault code reading, and add a small display dashboard.</div>
+        <div class="project-meta">
+          <span class="project-meta-item">🔧 <strong>Tools:</strong> STM32, MCP2515, SN65HVD230, SD card module, TFT display</span>
+          <span class="project-meta-item">💡 <strong>Skills:</strong> CAN protocol, OBD-II, automotive data, storage systems</span>
+          <span class="project-meta-item">🎓 <strong>Why it helps:</strong> Directly relevant to Chemnitz's automotive embedded curriculum — killer application differentiator</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-num">08</div>
+      <div class="project-info">
+        <div class="project-title">Autonomous Line-Following Robot with PID + RTOS <span class="diff-badge diff-advanced">Advanced</span></div>
+        <div class="project-desc">Build a robot that uses IR sensors for line detection, implements a PID controller for smooth navigation, and uses FreeRTOS to manage sensing, control, and communication tasks concurrently. Add remote telemetry via Bluetooth.</div>
+        <div class="project-meta">
+          <span class="project-meta-item">🔧 <strong>Tools:</strong> STM32, IR array, L298N motor driver, FreeRTOS, HC-05 BT</span>
+          <span class="project-meta-item">💡 <strong>Skills:</strong> Control systems, RTOS integration, sensor fusion, real-time control</span>
+          <span class="project-meta-item">🎓 <strong>Why it helps:</strong> Combines RTOS, control theory, and hardware — ideal thesis-prep project</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="tip-box reveal" style="margin-top:2rem;">
+    <span class="tip-icon">📂</span>
+    <div class="tip-content">
+      <div class="tip-title">Portfolio Tip: GitHub + Documentation</div>
+      <div class="tip-text">Every project should be on GitHub with a detailed README: circuit diagrams, code explanation, demo video link, and what you learned. Some German universities allow you to submit a portfolio link. A strong GitHub profile (especially with STM32 or FPGA repositories) can tip admission decisions in your favor. Use <strong>KiCad for schematics, Fritzing for diagrams</strong>, and record short YouTube demos.</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- SECTION 7: ROADMAP -->
+<section id="roadmap">
+  <div class="section-tag">Section 07</div>
+  <h2 class="section-title">Month-by-Month Roadmap</h2>
+  <p class="section-desc">A realistic 12-month action plan from day zero to submitted application. Each phase has clear deliverables so you always know what to do next.</p>
+
+  <div class="roadmap-overview reveal">
+    <div class="roadmap-kpi">
+      <strong>12 months</strong>
+      <span>Total preparation window from foundation to arrival.</span>
+    </div>
+    <div class="roadmap-kpi">
+      <strong>4 projects</strong>
+      <span>Minimum portfolio target before applications.</span>
+    </div>
+    <div class="roadmap-kpi">
+      <strong>3 documents</strong>
+      <span>SOP, LORs, transcripts should be ready before portals open.</span>
+    </div>
+    <div class="roadmap-kpi">
+      <strong>8 weeks</strong>
+      <span>Buffer before deadlines for Uni-Assist and corrections.</span>
+    </div>
+  </div>
+
+  <div class="roadmap-plan reveal">
+    <div class="roadmap-phase">
+      <div class="phase-time">Months 1-2</div>
+      <div>
+        <div class="phase-title">Foundation and Setup</div>
+        <p class="phase-focus">Build the base: tools, C fundamentals, university shortlist, and early document planning.</p>
+        <ul class="phase-list">
+          <li>Install VS Code, GCC ARM, STM32CubeIDE, Git, and a serial terminal.</li>
+          <li>Revise C pointers, memory layout, structures, bitwise operations, and debugging.</li>
+          <li>Buy one practical board: STM32 Nucleo first, Arduino only if you are starting from zero.</li>
+          <li>Shortlist Freiburg, RPTU, Chemnitz, and backup universities; save syllabi and requirements.</li>
+        </ul>
+      </div>
+      <div class="phase-deliverable">
+        <span>Checkpoint</span>
+        <p>One board blinking LEDs, one GitHub repo created, and a final university shortlist.</p>
+      </div>
+    </div>
+
+    <div class="roadmap-phase">
+      <div class="phase-time">Months 3-4</div>
+      <div>
+        <div class="phase-title">Core Embedded Skills</div>
+        <p class="phase-focus">Move from theory to hands-on firmware so your application has technical weight.</p>
+        <ul class="phase-list">
+          <li>Complete GPIO, UART, SPI, and I2C mini-projects on STM32.</li>
+          <li>Start FreeRTOS basics: tasks, queues, semaphores, priorities, and timing.</li>
+          <li>Learn VHDL or Verilog basics through a small finite state machine simulation.</li>
+          <li>Prepare for IELTS or TOEFL and book the test early enough for one retake.</li>
+        </ul>
+      </div>
+      <div class="phase-deliverable">
+        <span>Checkpoint</span>
+        <p>IELTS/TOEFL booked, protocol demos working, and FreeRTOS notes documented.</p>
+      </div>
+    </div>
+
+    <div class="roadmap-phase">
+      <div class="phase-time">Months 5-6</div>
+      <div>
+        <div class="phase-title">Portfolio Phase 1</div>
+        <p class="phase-focus">Convert your learning into admission-friendly proof: projects, READMEs, photos, and demos.</p>
+        <ul class="phase-list">
+          <li>Finish the IoT environmental monitor with MQTT dashboard and power notes.</li>
+          <li>Finish the FreeRTOS scheduler project with timing logs and clear diagrams.</li>
+          <li>Start KiCad basics and design a small breakout board or sensor board.</li>
+          <li>Apply for APS if applicable, and start a bullet-point SOP outline.</li>
+        </ul>
+      </div>
+      <div class="phase-deliverable">
+        <span>Checkpoint</span>
+        <p>Two complete GitHub projects with README, photos, circuit diagram, and demo video link.</p>
+      </div>
+    </div>
+
+    <div class="roadmap-phase">
+      <div class="phase-time">Months 7-8</div>
+      <div>
+        <div class="phase-title">Advanced Proof and SOP</div>
+        <p class="phase-focus">Add one deeper project and turn your profile into a convincing story.</p>
+        <ul class="phase-list">
+          <li>Build the UART bootloader or CAN bus logger depending on your target program.</li>
+          <li>Order or assemble a simple PCB if your budget allows.</li>
+          <li>Write SOP draft one, customized separately for each university.</li>
+          <li>Request LORs from professors or project mentors with your CV and project summary.</li>
+        </ul>
+      </div>
+      <div class="phase-deliverable">
+        <span>Checkpoint</span>
+        <p>One advanced project, SOP draft v1, and confirmed LOR writers.</p>
+      </div>
+    </div>
+
+    <div class="roadmap-phase">
+      <div class="phase-time">Month 9</div>
+      <div>
+        <div class="phase-title">Document Finalization</div>
+        <p class="phase-focus">Make the application package complete before the deadline pressure starts.</p>
+        <ul class="phase-list">
+          <li>Finalize SOPs with university-specific courses, labs, and career goals.</li>
+          <li>Collect transcripts, degree certificates, IELTS/TOEFL score, passport, CV, and LORs.</li>
+          <li>Get translations or attestations where required.</li>
+          <li>Polish GitHub profile: pinned repos, screenshots, demo links, and short technical summaries.</li>
+        </ul>
+      </div>
+      <div class="phase-deliverable">
+        <span>Checkpoint</span>
+        <p>A submission-ready application folder for each university.</p>
+      </div>
+    </div>
+
+    <div class="roadmap-phase">
+      <div class="phase-time">Months 10-11</div>
+      <div>
+        <div class="phase-title">Applications and Tracking</div>
+        <p class="phase-focus">Submit early, track every portal, and avoid document surprises.</p>
+        <ul class="phase-list">
+          <li>Submit Uni-Assist applications for universities that require it.</li>
+          <li>Submit direct university portals such as RPTU where applicable.</li>
+          <li>Track status weekly and respond quickly to missing-document requests.</li>
+          <li>Start blocked account, scholarship, and accommodation research in parallel.</li>
+        </ul>
+      </div>
+      <div class="phase-deliverable">
+        <span>Checkpoint</span>
+        <p>All applications submitted at least 6-8 weeks before the final deadline.</p>
+      </div>
+    </div>
+
+    <div class="roadmap-phase">
+      <div class="phase-time">Months 11-12+</div>
+      <div>
+        <div class="phase-title">Offer, Visa, and Arrival</div>
+        <p class="phase-focus">Once an admit arrives, move quickly on visa and Germany setup.</p>
+        <ul class="phase-list">
+          <li>Accept the best offer based on program fit, cost, and career direction.</li>
+          <li>Open blocked account, arrange insurance, and book visa appointment.</li>
+          <li>Apply for accommodation through Studierendenwerk and private options.</li>
+          <li>After arrival: city registration, bank account, health insurance, enrollment, and orientation.</li>
+        </ul>
+      </div>
+      <div class="phase-deliverable">
+        <span>Checkpoint</span>
+        <p>Visa submitted, housing search active, and enrollment steps ready.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="roadmap-checkpoint reveal">
+    <div class="tip-title">Simple Rule</div>
+    <p class="tip-text">Do not wait until applications open to prepare documents. Your strongest timeline is technical work in Months 1-8, documents in Month 9, applications in Months 10-11, and visa preparation as soon as the admit arrives.</p>
+  </div>
+
+  <div class="two-col reveal">
+    <div class="timeline">
+
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-period">Month 1 – 2</div>
+        <div class="tl-title">🏗️ Foundation Building</div>
+        <ul class="tl-items">
+          <li>Set up development environment (VS Code, GCC ARM, STM32CubeIDE)</li>
+          <li>Complete C programming refresher (pointers, memory, structures)</li>
+          <li>Buy an STM32 Nucleo board or Arduino Starter Kit</li>
+          <li>Start Coursera Embedded Systems Specialization</li>
+          <li>Register for APS Certificate appointment (Indian students)</li>
+          <li>Research and shortlist universities; download all syllabi</li>
+        </ul>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot" style="background:var(--accent2)"></div>
+        <div class="tl-period">Month 3 – 4</div>
+        <div class="tl-title">⚡ Core Skills Development</div>
+        <ul class="tl-items">
+          <li>Complete GPIO, UART, SPI, I2C with STM32 (HAL library)</li>
+          <li>Start FreeRTOS project (Project #2 above)</li>
+          <li>Learn VHDL basics — complete a 4-bit adder and FSM on simulator</li>
+          <li>Begin IELTS preparation (2 hrs/day)</li>
+          <li>Take IELTS test (aim for 6.5+)</li>
+          <li>Collect academic transcripts and get them attested</li>
+        </ul>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot" style="background:var(--accent3)"></div>
+        <div class="tl-period">Month 5 – 6</div>
+        <div class="tl-title">🔨 Projects Phase 1</div>
+        <ul class="tl-items">
+          <li>Complete IoT Monitor (Project #1) and push to GitHub</li>
+          <li>Complete FreeRTOS Scheduler (Project #2) — fully documented</li>
+          <li>Start KiCad PCB learning; design a simple breakout board</li>
+          <li>Apply for APS Certificate (should arrive around Month 6)</li>
+          <li>Draft initial SOP outline — just bullet points at this stage</li>
+          <li>Identify 2–3 professors for potential LORs and email them</li>
+        </ul>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot" style="background:var(--accent4)"></div>
+        <div class="tl-period">Month 7 – 8</div>
+        <div class="tl-title">🚀 Advanced Projects</div>
+        <ul class="tl-items">
+          <li>Complete UART Bootloader (Project #3)</li>
+          <li>Complete PCB Motor Controller (Project #4) — order boards</li>
+          <li>Write first full draft of SOP — get feedback</li>
+          <li>Request LORs from professors/managers (give 3 weeks notice)</li>
+          <li>Start learning basic German (Duolingo + YouTube)</li>
+          <li>Check Uni-Assist process; gather all documents</li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="timeline">
+
+      <div class="tl-item">
+        <div class="tl-dot" style="background:#f87171"></div>
+        <div class="tl-period">Month 9</div>
+        <div class="tl-title">📄 Document Finalization</div>
+        <ul class="tl-items">
+          <li>Finalize SOP — strong narrative, embedded systems focus</li>
+          <li>Collect all 3 LORs (sealed or digital format)</li>
+          <li>Get transcripts translated to German (certified translator)</li>
+          <li>Take passport-size photos per German standards</li>
+          <li>Complete CAN Bus Logger project (Project #7) if targeting Chemnitz</li>
+          <li>Create polished GitHub portfolio with all project READMEs</li>
+        </ul>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-period">Month 10 – 11</div>
+        <div class="tl-title">📬 Applications</div>
+        <ul class="tl-items">
+          <li>Submit Uni-Assist applications (Freiburg, Chemnitz)</li>
+          <li>Submit RPTU direct application</li>
+          <li>Pay application fees: €75 first, €30 each additional (Uni-Assist)</li>
+          <li>Track application status weekly</li>
+          <li>Apply for blocked account (Fintiba / Deutsche Bank)</li>
+          <li>Apply for DAAD scholarship if eligible</li>
+        </ul>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot" style="background:var(--accent3)"></div>
+        <div class="tl-period">Month 11 – 12</div>
+        <div class="tl-title">✅ Offer & Visa</div>
+        <ul class="tl-items">
+          <li>Receive admission offers (typically 4–12 weeks after deadline)</li>
+          <li>Accept offer and pay any enrollment fees</li>
+          <li>Apply for German Student Visa at nearest German consulate</li>
+          <li>Book accommodation (university Studierendenwerk first)</li>
+          <li>Book flights — economy, ~3 weeks before semester start</li>
+          <li>Attend online pre-arrival orientation sessions</li>
+        </ul>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot" style="background:#a78bfa"></div>
+        <div class="tl-period">Month 12+</div>
+        <div class="tl-title">🇩🇪 Arrive in Germany</div>
+        <ul class="tl-items">
+          <li>Register at Einwohnermeldeamt (resident registration office)</li>
+          <li>Open German bank account (N26 or Commerzbank)</li>
+          <li>Enroll in statutory health insurance (TK / AOK)</li>
+          <li>Attend university orientation week (Erstsemesterwoche)</li>
+          <li>Connect with student groups and embedded systems clubs</li>
+          <li>Begin German language course at university</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- SECTION 8: SOP -->
+<section id="sop">
+  <div class="section-tag">Section 08</div>
+  <h2 class="section-title">SOP & LOR Strategy</h2>
+  <p class="section-desc">Your Statement of Purpose is the single most important non-quantitative part of your application. Here's exactly how to write one that stands out to German engineering faculty.</p>
+
+  <div class="reveal">
+    <div class="two-col">
+      <div>
+        <h3 class="sub-heading">📝 SOP Structure (7 Paragraphs)</h3>
+        <div class="sop-structure">
+          <div class="sop-step">
+            <div class="sop-num">1</div>
+            <div class="sop-content">
+              <div class="sop-heading">The Hook — Why Embedded Systems?</div>
+              <div class="sop-text">Start with a specific moment, project, or realization that drew you to embedded systems. Not "I have always been passionate..." — instead: "In my third year, debugging a timing issue in an STM32 ISR at 3am, I realized embedded systems operate at the exact boundary of hardware physics and software abstraction — a space I want to spend my career in."</div>
+            </div>
+          </div>
+
+          <div class="sop-step">
+            <div class="sop-num">2</div>
+            <div class="sop-content">
+              <div class="sop-heading">Academic Background</div>
+              <div class="sop-text">Highlight relevant coursework: Microprocessors, Digital Electronics, Control Systems, Computer Architecture. Mention your CGPA but contextualize it. If it's not stellar, mention an upward trend or strong final-year performance in core subjects.</div>
+            </div>
+          </div>
+
+          <div class="sop-step">
+            <div class="sop-num">3</div>
+            <div class="sop-content">
+              <div class="sop-heading">Projects & Technical Experience</div>
+              <div class="sop-text">Pick your 2 best projects. Describe the problem, your specific technical contribution, the result, and what you learned. Include exact technologies: "implemented a CAN bus frame parser in bare-metal C on an STM32F4, achieving 99.97% frame reception accuracy at 1Mbps." Specifics = credibility.</div>
+            </div>
+          </div>
+
+          <div class="sop-step">
+            <div class="sop-num">4</div>
+            <div class="sop-content">
+              <div class="sop-heading">Research Interests</div>
+              <div class="sop-text">Mention specific research areas at the target university. "Professor X's work on WCET analysis for automotive ECUs directly relates to my interest in real-time guarantees for safety-critical firmware." Shows you've done homework and aren't mass-applying.</div>
+            </div>
+          </div>
+
+          <div class="sop-step">
+            <div class="sop-num">5</div>
+            <div class="sop-content">
+              <div class="sop-heading">Why This Program?</div>
+              <div class="sop-text">Be specific: cite 2–3 courses, labs, or faculty. "The Hardware-Software Co-design module and access to the ESCA lab at Freiburg would allow me to explore FPGA-accelerated inference for edge AI applications — a direct extension of my TFLite project."</div>
+            </div>
+          </div>
+
+          <div class="sop-step">
+            <div class="sop-num">6</div>
+            <div class="sop-content">
+              <div class="sop-heading">Career Goals</div>
+              <div class="sop-text">Short-term (3–5 years): embedded firmware engineer at a Tier-1 automotive or IoT company in Germany. Long-term: lead engineer or architect for safety-critical embedded systems. Show the degree is a logical step, not a random choice.</div>
+            </div>
+          </div>
+
+          <div class="sop-step">
+            <div class="sop-num">7</div>
+            <div class="sop-content">
+              <div class="sop-heading">Closing — What You'll Contribute</div>
+              <div class="sop-text">End by briefly noting what you bring to their cohort: different perspective, specific hardware project experience, passion for a specific research direction. End confidently — not with "I hope to be considered" but "I look forward to contributing to [lab/program]."</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <h3 class="sub-heading">✉️ LOR Strategy</h3>
+        <ul class="checklist">
+          <li><strong>Who to ask:</strong> Academic professors who taught you in core ECE courses; project supervisors; industry mentors if you've worked</li>
+          <li><strong>How many:</strong> Most German universities require 2 LORs; Freiburg's English program may vary — check each portal</li>
+          <li><strong>What to give your referee:</strong> Your CV, SOP draft, the university's requirements, specific projects you did under their supervision</li>
+          <li><strong>The ideal LOR mentions:</strong> Your specific technical contribution, curiosity, problem-solving, how you compare to other students</li>
+          <li><strong>Format:</strong> University-specific formats exist — Uni-Assist often has a template. Check each university's requirements carefully</li>
+          <li><strong>Timeline:</strong> Ask referees 6–8 weeks before the deadline. Give a reminder 2 weeks before.</li>
+        </ul>
+
+        <div class="warn-box" style="margin-top:1.5rem;">
+          <span class="tip-icon">⚠️</span>
+          <div class="tip-content">
+            <div class="tip-title">Common SOP Mistakes to Avoid</div>
+            <div class="tip-text">
+              <ul style="list-style:none;margin-top:0.5rem;">
+                <li style="margin-bottom:0.35rem;">❌ Generic opening: "Since childhood I was fascinated by computers..."</li>
+                <li style="margin-bottom:0.35rem;">❌ Repeating your CV in prose form</li>
+                <li style="margin-bottom:0.35rem;">❌ Vague goals: "I want to work in embedded systems"</li>
+                <li style="margin-bottom:0.35rem;">❌ Not mentioning the specific university or program by name</li>
+                <li style="margin-bottom:0.35rem;">❌ Using the same SOP for all universities (customize each one)</li>
+                <li>❌ Exceeding the word limit (typically 800–1200 words)</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="tip-box">
+          <span class="tip-icon">💡</span>
+          <div class="tip-content">
+            <div class="tip-title">SOP Reviewing Tip</div>
+            <div class="tip-text">Have your SOP reviewed by: (1) a native English speaker for grammar, (2) someone in embedded systems for technical accuracy, (3) someone unfamiliar with your work — can they follow your story? A strong SOP should be compelling even to a non-engineer reading committee member.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- SECTION 9: APPLICATION -->
+<section id="application">
+  <div class="section-tag">Section 09</div>
+  <h2 class="section-title">Application Process — Step by Step</h2>
+  <p class="section-desc">The complete step-by-step process from document preparation to landing in Germany. Follow each step in sequence to avoid common pitfalls.</p>
+
+  <div class="reveal">
+    <div class="process-steps" style="margin-bottom:2rem;">
+      <div class="process-step">
+        <div class="process-step-num">1</div>
+        <div class="process-step-title">APS Certificate</div>
+        <div class="process-step-desc">India-specific credential verification. Book early at German Consulate. Takes 4–8 weeks. Mandatory for Indian students.</div>
+      </div>
+      <div class="process-step">
+        <div class="process-step-num">2</div>
+        <div class="process-step-title">IELTS / TOEFL</div>
+        <div class="process-step-desc">Take English proficiency test. IELTS 6.5+ or TOEFL 90+. Book test 2–3 months before deadline to allow retakes.</div>
+      </div>
+      <div class="process-step">
+        <div class="process-step-num">3</div>
+        <div class="process-step-title">Documents Package</div>
+        <div class="process-step-desc">Transcripts, degree certificate, IELTS results, SOP, LORs, CV, passport copy. Get originals attested + German translations.</div>
+      </div>
+      <div class="process-step">
+        <div class="process-step-num">4</div>
+        <div class="process-step-title">Uni-Assist Application</div>
+        <div class="process-step-desc">Register at uni-assist.de, upload documents, pay fee (€75 + €30 per additional). Wait 4–6 weeks for processing.</div>
+      </div>
+      <div class="process-step">
+        <div class="process-step-num">5</div>
+        <div class="process-step-title">University Portal</div>
+        <div class="process-step-desc">After Uni-Assist approval, apply directly on university's portal. Submit VPD number, upload remaining docs.</div>
+      </div>
+      <div class="process-step">
+        <div class="process-step-num">6</div>
+        <div class="process-step-title">Blocked Account</div>
+        <div class="process-step-desc">Open Sperrkonto (Fintiba/Deutsche Bank). Deposit €11,208+ minimum. Certificate required for visa.</div>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <div>
+        <h3 class="sub-heading">📅 Application Deadlines</h3>
+        <table class="cost-table">
+          <thead>
+            <tr><th>University</th><th>Winter (Oct)</th><th>Summer (Apr)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Freiburg</td><td>May 31</td><td>N/A (winter only for ESE)</td></tr>
+            <tr><td>RPTU Kaiserslautern</td><td>July 15</td><td>January 15</td></tr>
+            <tr><td>TU Chemnitz</td><td>July 15</td><td>January 15</td></tr>
+          </tbody>
+        </table>
+
+        <div class="warn-box">
+          <span class="tip-icon">⚠️</span>
+          <div class="tip-content">
+            <div class="tip-title">Factor in Uni-Assist Time</div>
+            <div class="tip-text">Uni-Assist takes 4–6 weeks to process documents. Submit to Uni-Assist at least 8 weeks before the university's application deadline. Missing this window means waiting another full year.</div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <h3 class="sub-heading">🛂 German Student Visa Process</h3>
+        <ul class="checklist">
+          <li><strong>Visa Type:</strong> National Visa for Study (§16b AufenthG)</li>
+          <li><strong>Apply at:</strong> German Embassy/Consulate in your home country</li>
+          <li><strong>Processing time:</strong> 4–12 weeks (book appointment early!)</li>
+          <li><strong>Required docs:</strong> Admission letter, blocked account proof, IELTS, health insurance, passport photos, motivation letter, accommodation proof</li>
+          <li><strong>Visa fee:</strong> €75</li>
+          <li><strong>After arrival:</strong> Apply for residence permit at local Ausländerbehörde within 90 days</li>
+          <li><strong>Work rights:</strong> 120 full days or 240 half days per year while studying</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- SECTION 10: JOBS -->
+<section id="jobs">
+  <div class="section-tag">Section 10</div>
+  <h2 class="section-title">Jobs & Salary After M.Sc.</h2>
+  <p class="section-desc">Germany is Europe's largest engineering job market. Embedded systems engineers with German degrees are highly sought after by automotive, industrial, and semiconductor companies.</p>
+
+  <div class="job-grid reveal">
+
+    <div class="job-card">
+      <div class="job-role">🔧 Embedded Software Engineer</div>
+      <div class="job-salary">€55,000 – €75,000</div>
+      <div class="job-companies">Companies: Bosch, Continental, Siemens, Infineon, NXP</div>
+      <div class="job-skills">
+        <span class="tag tag-cyan">C/C++</span>
+        <span class="tag tag-purple">RTOS</span>
+        <span class="tag tag-green">HAL/BSP</span>
+        <span class="tag tag-amber">Git/CI</span>
+      </div>
+    </div>
+
+    <div class="job-card">
+      <div class="job-role">🚗 Automotive ECU Developer</div>
+      <div class="job-salary">€58,000 – €80,000</div>
+      <div class="job-companies">Companies: BMW, VW, Audi, Daimler, ZF Friedrichshafen</div>
+      <div class="job-skills">
+        <span class="tag tag-cyan">AUTOSAR</span>
+        <span class="tag tag-purple">CAN/LIN</span>
+        <span class="tag tag-green">ISO 26262</span>
+        <span class="tag tag-amber">MATLAB</span>
+      </div>
+    </div>
+
+    <div class="job-card">
+      <div class="job-role">⚡ Firmware Developer</div>
+      <div class="job-salary">€52,000 – €70,000</div>
+      <div class="job-companies">Companies: Wago, Pepperl+Fuchs, Phoenix Contact, Leuze</div>
+      <div class="job-skills">
+        <span class="tag tag-cyan">Bare-metal C</span>
+        <span class="tag tag-purple">ARM Cortex</span>
+        <span class="tag tag-green">USB/Ethernet</span>
+        <span class="tag tag-amber">Testing</span>
+      </div>
+    </div>
+
+    <div class="job-card">
+      <div class="job-role">📡 IoT Systems Engineer</div>
+      <div class="job-salary">€55,000 – €72,000</div>
+      <div class="job-companies">Companies: Telekom, SAP IoT, Bosch IoT Suite, Endress+Hauser</div>
+      <div class="job-skills">
+        <span class="tag tag-cyan">MQTT/CoAP</span>
+        <span class="tag tag-purple">Linux</span>
+        <span class="tag tag-green">Cloud/AWS</span>
+        <span class="tag tag-amber">Python</span>
+      </div>
+    </div>
+
+    <div class="job-card">
+      <div class="job-role">🔬 Hardware Design Engineer</div>
+      <div class="job-salary">€58,000 – €78,000</div>
+      <div class="job-companies">Companies: Rohde & Schwarz, Keysight, Jenoptik, Trumpf</div>
+      <div class="job-skills">
+        <span class="tag tag-cyan">VHDL/Verilog</span>
+        <span class="tag tag-purple">PCB Design</span>
+        <span class="tag tag-green">FPGA</span>
+        <span class="tag tag-amber">EMC</span>
+      </div>
+    </div>
+
+    <div class="job-card">
+      <div class="job-role">🤖 Robotics/Autonomous Systems</div>
+      <div class="job-salary">€62,000 – €85,000</div>
+      <div class="job-companies">Companies: KUKA, Fraunhofer, Agile Robots, BMW autonomy</div>
+      <div class="job-skills">
+        <span class="tag tag-cyan">ROS</span>
+        <span class="tag tag-purple">C++</span>
+        <span class="tag tag-green">Sensor Fusion</span>
+        <span class="tag tag-amber">Linux</span>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="two-col reveal" style="margin-top:2.5rem;">
+    <div>
+      <h3 class="sub-heading">🇩🇪 German Language — Career Impact</h3>
+      <ul class="checklist">
+        <li><strong>Not mandatory</strong> for landing the first job (many MNCs operate in English)</li>
+        <li><strong>B2 level German</strong> dramatically increases your opportunities — opens SME roles that only advertise in German</li>
+        <li><strong>Required for citizenship</strong> (8 years residency path, C1 German)</li>
+        <li><strong>A1–A2:</strong> Start before departure — free apps (Duolingo, Babbel)</li>
+        <li><strong>B1–B2:</strong> Study at Volkshochschule (VHS) in Germany — ~€150/semester</li>
+        <li>German skills = 15–25% salary boost at German-only companies</li>
+      </ul>
+    </div>
+    <div>
+      <h3 class="sub-heading">📋 Post-Study Work Rights</h3>
+      <ul class="checklist">
+        <li><strong>18-month job seeker visa</strong> after graduation (unique to Germany)</li>
+        <li>Can work full-time during job search on this visa</li>
+        <li><strong>EU Blue Card</strong> after landing job with €43,800+ salary (2024 threshold)</li>
+        <li>Blue Card → Permanent Residence (PR) in 21–33 months with German B1</li>
+        <li><strong>Freelancing</strong> possible with Freiberufler registration</li>
+        <li>Spouse can work full-time with family reunification visa</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- SECTION 11: REALITY CHECK -->
+<section id="reality">
+  <div class="section-tag">Section 11</div>
+  <h2 class="section-title">Reality Check</h2>
+  <p class="section-desc">Honest information about competition levels, acceptance rates, and what commonly gets applications rejected — so you can avoid those mistakes.</p>
+
+  <div class="reality-grid reveal">
+
+    <div class="reality-card">
+      <div class="reality-title">🏛️ Freiburg — Competition</div>
+      <p style="font-size:0.88rem;color:var(--text2);margin-bottom:0.75rem;">High competition. English-taught program attracts applicants globally — from India, China, South Asia, Europe, and Africa. Limited seats (typically 30–50 per cohort).</p>
+      <div class="accept-bar"><div class="accept-fill fill-low" style="width:25%"></div></div>
+      <div style="font-size:0.78rem;color:var(--text3);font-family:'Space Mono',monospace;">~20–30% acceptance rate (estimated)</div>
+    </div>
+
+    <div class="reality-card">
+      <div class="reality-title">🔬 RPTU — Competition</div>
+      <p style="font-size:0.88rem;color:var(--text2);margin-bottom:0.75rem;">Moderate competition. Not as globally known as TU Munich or RWTH, which means less international competition. Strong applications (CGPA 7.5+, relevant projects) have good odds.</p>
+      <div class="accept-bar"><div class="accept-fill fill-med" style="width:45%"></div></div>
+      <div style="font-size:0.78rem;color:var(--text3);font-family:'Space Mono',monospace;">~35–50% acceptance rate (estimated)</div>
+    </div>
+
+    <div class="reality-card">
+      <div class="reality-title">⚙️ Chemnitz — Competition</div>
+      <p style="font-size:0.88rem;color:var(--text2);margin-bottom:0.75rem;">Lower competition for qualified applicants. Program is less famous internationally but academically strong. Students with 6.5+ CGPA and relevant background are likely to receive offers.</p>
+      <div class="accept-bar"><div class="accept-fill fill-high" style="width:60%"></div></div>
+      <div style="font-size:0.78rem;color:var(--text3);font-family:'Space Mono',monospace;">~50–65% acceptance rate (estimated)</div>
+    </div>
+
+  </div>
+
+  <div class="uni-detail-card reveal" style="margin-top:2rem;">
+    <div class="uni-detail-header">
+      <div style="font-family:'Syne',sans-serif;font-weight:800;">Common Rejection Reasons — And How to Avoid Them</div>
+    </div>
+    <div class="uni-detail-body">
+      <div class="two-col">
+        <div>
+          <h3 class="sub-heading">❌ Academic Rejections</h3>
+          <ul class="checklist">
+            <li><strong>Low CGPA with no explanation</strong> — address gaps or downward trends proactively in SOP</li>
+            <li><strong>Wrong degree background</strong> — pure software degree for hardware-heavy program is a mismatch; highlight any hardware coursework</li>
+            <li><strong>Missing prerequisite courses</strong> — if your degree lacked Digital Electronics or Microprocessors, take them online and mention certifications</li>
+            <li><strong>Late APS certificate</strong> — India-specific; this alone can disqualify your application if submitted after Uni-Assist deadline</li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="sub-heading">❌ Application Rejections</h3>
+          <ul class="checklist">
+            <li><strong>Weak SOP</strong> — generic, doesn't mention specific courses/faculty at the program</li>
+            <li><strong>Low IELTS scores</strong> — below 6.0 in any band usually disqualifies immediately</li>
+            <li><strong>Incomplete documents</strong> — missing LOR, unsigned transcript, wrong format</li>
+            <li><strong>Applying too late to Uni-Assist</strong> — the 4–6 week processing time catches many applicants off guard</li>
+            <li><strong>No technical projects</strong> — a pure academic profile without hands-on embedded experience is weak for these programs</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="danger-box" style="margin-top:1.5rem;">
+        <span class="tip-icon">🚨</span>
+        <div class="tip-content">
+          <div class="tip-title">Reality: Germany is Competitive But Accessible With Preparation</div>
+          <div class="tip-text">German universities are NOT as brutally competitive as US top schools for MS. The admission is holistic and based on meeting requirements. If you have CGPA 7+, IELTS 6.5+, a strong SOP, and 2–3 real embedded projects on GitHub, you have a serious chance at all three universities. The biggest failures come from poor documentation and late submissions — not from academic underperformance.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- SECTION 12: FINAL STRATEGY -->
+<section id="strategy">
+  <div class="section-tag">Section 12</div>
+  <h2 class="section-title">Final Application Strategy</h2>
+  <p class="section-desc">A clear plan for which universities to target based on your profile — with safe, target, and ambitious classifications.</p>
+
+  <div class="strategy-grid reveal">
+
+    <div class="strategy-card strategy-safe">
+      <div class="strategy-label">🛡️ Safe Choice</div>
+      <span class="strategy-icon">✅</span>
+      <div class="strategy-heading">TU Chemnitz</div>
+      <div class="strategy-unis">
+        <p style="color:var(--text2);font-size:0.9rem;margin-bottom:0.75rem;">Dedicated M.Sc. Embedded Systems, automotive focus, lowest cost of living, high acceptance rate for qualified applicants.</p>
+        <p style="font-size:0.83rem;color:var(--text3);font-family:'Space Mono',monospace;">Apply if: CGPA 6.5+, IELTS 6.0+</p>
+      </div>
+    </div>
+
+    <div class="strategy-card strategy-target">
+      <div class="strategy-label">🎯 Target Choice</div>
+      <span class="strategy-icon">⚡</span>
+      <div class="strategy-heading">RPTU Kaiserslautern</div>
+      <div class="strategy-unis">
+        <p style="color:var(--text2);font-size:0.9rem;margin-bottom:0.75rem;">Zero tuition, Fraunhofer IESE access, strong research culture. Moderate competition with great ROI on investment.</p>
+        <p style="font-size:0.83rem;color:var(--text3);font-family:'Space Mono',monospace;">Apply if: CGPA 7.0+, IELTS 6.5+, projects</p>
+      </div>
+    </div>
+
+    <div class="strategy-card strategy-ambitious">
+      <div class="strategy-label">🚀 Ambitious Choice</div>
+      <span class="strategy-icon">🏆</span>
+      <div class="strategy-heading">University of Freiburg</div>
+      <div class="strategy-unis">
+        <p style="color:var(--text2);font-size:0.9rem;margin-bottom:0.75rem;">Prestigious, fully English, research-intensive. Higher competition but the most globally recognized name of the three.</p>
+        <p style="font-size:0.83rem;color:var(--text3);font-family:'Space Mono',monospace;">Apply if: CGPA 7.5+, IELTS 7.0+, strong SOP</p>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="uni-detail-card reveal" style="margin-top:2rem;">
+    <div class="uni-detail-header">
+      <div style="font-family:'Syne',sans-serif;font-weight:800;">🎯 The Recommended Approach</div>
+    </div>
+    <div class="uni-detail-body">
+      <p>Apply to <strong>all three simultaneously</strong> for the same intake (Winter semester). This costs ~€135 in application fees (€75 first Uni-Assist + €30 × 2) — a tiny amount given what's at stake. Customize your SOP for each university to reflect their specific strengths.</p>
+      <p>If you get multiple offers: <strong>Freiburg</strong> for research career path; <strong>RPTU</strong> for best value + industry research access; <strong>Chemnitz</strong> for automotive career + lowest cost + highest certainty of admission.</p>
+
+      <div class="two-col" style="margin-top:1.5rem;">
+        <div>
+          <h3 class="sub-heading">Profile: Strong Applicant</h3>
+          <ul class="checklist">
+            <li>CGPA 7.5–8.5/10 in ECE/EEE</li>
+            <li>IELTS 7.0 or TOEFL 95+</li>
+            <li>2–3 real embedded projects on GitHub</li>
+            <li>Strong SOP mentioning specific professors</li>
+            <li>2 LORs from ECE faculty</li>
+            <li><strong>Expected: Offers from all 3</strong></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="sub-heading">Profile: Average Applicant</h3>
+          <ul class="checklist">
+            <li>CGPA 6.5–7.0/10</li>
+            <li>IELTS 6.5</li>
+            <li>1–2 projects (complete and documented)</li>
+            <li>Decent SOP with customization</li>
+            <li>2 LORs</li>
+            <li><strong>Expected: Likely Chemnitz; possible RPTU</strong></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="tip-box" style="margin-top:1.5rem;">
+        <span class="tip-icon">🌟</span>
+        <div class="tip-content">
+          <div class="tip-title">Also Consider These Backup Options</div>
+          <div class="tip-text">If these three are your primary targets, also apply to: <strong>HTW Dresden</strong> (applied university, practical embedded curriculum), <strong>Hochschule Hamm-Lippstadt</strong> (dedicated embedded systems Fachhochschule, very high acceptance), and <strong>Hochschule Osnabrück</strong> (mechatronics/embedded, excellent industry connections). Fachhochschulen (universities of applied science) often have higher acceptance rates and very strong industry placement.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">⚡ EmbeddedDE — Germany Admissions Guide</div>
+  <p class="footer-text">A comprehensive guide for engineering students pursuing M.Sc. Embedded Systems in Germany. Built with deep research into university programs, costs, curricula, and career paths.</p>
+  <p class="footer-note">Data accurate as of 2024–25. Always verify fees, deadlines, and requirements directly with universities before applying. This guide does not constitute official admission advice.</p>
+</footer>
+
+<script>
+// Scroll reveal animation
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.08 });
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// Smooth active nav highlighting
+const sections = document.querySelectorAll('section[id]');
+const navLinks = document.querySelectorAll('.nav-links a');
+
+window.addEventListener('scroll', () => {
+  let current = '';
+  sections.forEach(section => {
+    const sectionTop = section.offsetTop - 100;
+    if (window.scrollY >= sectionTop) {
+      current = section.getAttribute('id');
+    }
+  });
+  navLinks.forEach(link => {
+    link.style.color = '';
+    if (link.getAttribute('href') === '#' + current) {
+      link.style.color = 'var(--accent)';
+    }
+  });
+});
+</script>
+
+</body>
+</html> 
